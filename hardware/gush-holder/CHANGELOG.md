@@ -1,5 +1,20 @@
 # Gush holder changelog
 
+## v7 (2026-11-29, not printed)
+
+"Make the inside smooth": the outside is v6's low-poly rock unchanged (seed 7), but the channel is
+now a smooth round U instead of a 16-sided prism, and the lip hole is round instead of 12-sided.
+The U is one convex cutter (a 96-segment half circle under the axis running straight up into the
+walls), so there is no seam between floor and walls for the edge round to fold over. Its walls
+overlap the slot walls from 1 to 3 mm above the axis, in the same plane.
+
+Measured from the STL: 132.0 x 125.9 x 84.4 mm, channel 56.0 mm wide (tube 54 + 1 mm per side),
+lip 4.8 mm thick at z 20, lip hole 42 mm round. Volume 568 cm³. NONMANIFOLD 0. The slice scan's
+only hits are lines meeting a shared edge (three identical values that move when the line moves),
+not flaps.
+
+`gush_holder_v7_iso.png` and `gush_holder_v7_side.png` are shaded renders.
+
 ## v6 (2026-11-29, not printed)
 
 v5 "doesn't look cool": its facets ran the full length, so it read as a boxy extrusion. After
