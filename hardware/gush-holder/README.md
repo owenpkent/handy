@@ -36,8 +36,10 @@ Measured from the STL with `W:\dev\3D-printing\tools\stl_check.py`:
 and from Owen's note that the toy is open at both ends. Before printing for real, measure the tube
 with calipers (outside diameter, bore, length, round or oval in section) and set `POD_D`,
 `OPENING_D` and `POD_L` at the top of the script.
-Print as exported, flat side down. No supports: the channel walls are vertical, the lip and end holes are open on top, and the outside
-leans in. PLA or PETG, 3 walls, 10 to 15% gyroid (565 cm³ solid, a bulky part, not a lever; the Handy holder is the same size).
+
+Print as exported, flat side down. No supports: the channel walls are vertical, the lip and hole
+are open on top, and the rock's lowest facets lean out only about 9°. PLA or PETG, 3 walls, 10 to
+15% gyroid (565 cm³ solid, a bulky part, not a lever).
 
 Rebuild from the repo root (Blender 5.1):
 
