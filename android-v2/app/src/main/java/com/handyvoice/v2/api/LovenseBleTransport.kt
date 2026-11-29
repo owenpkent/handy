@@ -22,6 +22,11 @@ import kotlinx.coroutines.withTimeoutOrNull
  * and stop(). A speed change while stopped is remembered and applied by the
  * next start(); it never starts the toy by itself.
  *
+ * Pacing: Lovense firmware silently drops a command that arrives less than
+ * ~100 ms after the previous one (no error, no reply). Every write goes through
+ * [writePaced], which waits out [MIN_WRITE_GAP_MS]; queued speed changes
+ * coalesce so only the newest is written, and a stop is never coalesced away.
+ *
  * @param savedAddress previously paired toy address, or null to scan. After a
  *        scan pairs a toy the transport keeps that address for later
  *        reconnects in the same process (no re-scan until a new transport).
@@ -40,6 +45,9 @@ class LovenseBleTransport(
         private const val DROPPED = "Toy disconnected during setup. Try again."
         private const val STOP_RETRIES = 3
         private const val STOP_RESEND_MS = 2_000L
+
+        /** Minimum time between two writes; faster ones are dropped by the toy. */
+        const val MIN_WRITE_GAP_MS = 100L
     }
 
     override val kind = "lovense"
@@ -64,6 +72,11 @@ class LovenseBleTransport(
     private var lastLevel = -1      // last level the toy acknowledged; -1 = unknown
     private var running = false
     private var desiredLevel = 0    // level to apply while running
+    private var lastWriteAtMs: Long? = null // when the last write finished; guarded by opMutex
+
+    // Bumped by every setVelocity before it queues on opMutex (which is FIFO), so a
+    // queued call can tell that a newer speed is waiting behind it.
+    private val velocitySeq = java.util.concurrent.atomic.AtomicLong()
 
     private var lastBattery: Int? = null
     private var pollJob: Job? = null
@@ -314,12 +327,25 @@ class LovenseBleTransport(
 
     // ---- writes ------------------------------------------------------------
 
+    /** Wait until [MIN_WRITE_GAP_MS] has passed since the last write. Caller holds [opMutex]. */
+    private suspend fun awaitWriteGap() {
+        val last = lastWriteAtMs ?: return
+        val wait = (MIN_WRITE_GAP_MS - (clock() - last)).coerceIn(0L, MIN_WRITE_GAP_MS)
+        if (wait > 0) delay(wait)
+    }
+
+    /** The only way bytes reach the toy: paced, and stamped when the write finishes. Caller holds [opMutex]. */
+    private suspend fun writePaced(s: LovenseGattSession, cmd: String): WriteResult {
+        awaitWriteGap()
+        return try { s.write(cmd) } finally { lastWriteAtMs = clock() }
+    }
+
     /** Write one command. Caller must hold [opMutex]. Returns the reply if [awaitReply]. */
     private suspend fun sendLocked(cmd: String, awaitReply: Boolean = false): String? {
         val s = session
         if (s == null || !connected) return null
         while (replies.tryReceive().isSuccess) { /* drop stale replies */ }
-        if (s.write(cmd) != WriteResult.OK) return null
+        if (writePaced(s, cmd) != WriteResult.OK) return null
         if (!awaitReply) return null
         val r = withTimeoutOrNull(OP_TIMEOUT_MS) { replies.receive() }
         return r?.takeIf { it.isNotEmpty() }
@@ -336,7 +362,7 @@ class LovenseBleTransport(
         if (!force && level == lastLevel) return TransportResult.OK
         while (replies.tryReceive().isSuccess) { /* drop stale replies */ }
         val cmd = LovenseProtocol.vibrate(level)
-        return when (s.write(cmd)) {
+        return when (writePaced(s, cmd)) {
             WriteResult.OK -> {
                 lastLevel = level
                 if (level > 0) lastMotionAtMs = clock() else stopPending = false
@@ -452,10 +478,14 @@ class LovenseBleTransport(
         opMutex.withLock {
             if (connected) {
                 // Best effort: make sure it is not left vibrating, probes included.
-                for (n in probing.filter { it != "Vibrate" }) {
-                    LovenseProtocol.probeCommand(n, 0)?.let { runCatching { session?.write(it) } }
+                // Paced like every write: back-to-back zeros would be dropped by the toy.
+                val s = session
+                if (s != null) {
+                    for (n in probing.filter { it != "Vibrate" }) {
+                        LovenseProtocol.probeCommand(n, 0)?.let { runCatching { writePaced(s, it) } }
+                    }
+                    runCatching { writePaced(s, LovenseProtocol.CMD_STOP) }
                 }
-                runCatching { session?.write(LovenseProtocol.CMD_STOP) }
             }
             synchronized(stateLock) { connected = false; ready = false }
             closeSession()
@@ -523,14 +553,26 @@ class LovenseBleTransport(
         return TransportResult(false, "Stop not confirmed by toy", r.detail)
     }
 
-    override suspend fun setVelocity(velocity: Int): TransportResult = opMutex.withLock {
+    override suspend fun setVelocity(velocity: Int): TransportResult {
+        val seq = velocitySeq.incrementAndGet()
+        return opMutex.withLock { setVelocityLocked(velocity, seq) }
+    }
+
+    private suspend fun setVelocityLocked(velocity: Int, seq: Long): TransportResult {
         val level = LovenseProtocol.levelForVelocity(velocity)
         desiredLevel = level
-        if (running) return@withLock sendLevel(level)
+        val needsWrite = if (running) level != lastLevel else lastLevel != 0
+        if (!needsWrite) return TransportResult.OK
+        // Coalesce: wait out the write gap, then give way if a newer speed queued
+        // up meanwhile (it runs next and writes the current intent). Stops never
+        // pass through here, so a stop is never coalesced away.
+        awaitWriteGap()
+        if (velocitySeq.get() != seq) return TransportResult.OK
+        if (running) return sendLevel(level)
         // Stopped: remember the level, do not move. If the toy might still be
         // moving (unknown level after a failed write, or never confirmed), make
         // sure it is stopped; this is also what makes a failed stop retryable.
-        if (lastLevel != 0) sendLevel(0) else TransportResult.OK
+        return sendLevel(0)
     }
 
     override suspend fun setSlide(min: Int, max: Int): TransportResult = TransportResult.OK
