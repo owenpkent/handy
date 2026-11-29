@@ -1,5 +1,25 @@
 # Gush holder changelog
 
+## v4 (2026-11-29, not printed)
+
+Two changes, both from Owen. (1) Flip the pod so it points down the ramp, with the hump at the
+high end as on the Handy holder. (2) The Gush 2 is **open at both ends** (a tube, 54 mm outside,
+33 mm bore), not an egg with one closed end, which v1 to v3 assumed.
+
+So the pocket is now a plain cylinder with flat ends (no dome). The pod rests on a U-shaped lip at the
+low end: gravity pushes it down the ramp onto the lip. The lip is open on top, like the channel, so
+its hole has no overhanging arch to print. There is a 42 mm hole along the axis through the lip and
+through the hump, so both open ends stay clear (4.5 mm all round past the 33 mm bore). The channel
+now runs out through the low end face.
+
+Measured from the STL: 130.0 x 129.0 x 80.7 mm, channel 56.0 mm wide at z 45 and 60, lip 4.8 mm
+thick at z 20, lip rim under the pod 6 mm wide (radius 21 to 27), hump 17.6 mm deep past the pod
+with the axis hole through it (hump walls 19.1 to 24.5 mm off centre at z 75), lip hole reaching
+5.4 mm above the bed at the low face. Pod axis at 40 mm (low end) to 94 mm (high end); the top of
+the pod stands above the loaf. Volume 815 cm³. NONMANIFOLD 0.
+
+`gush_holder_v4_vs_handy.png` shows v4 beside the Handy holder.
+
 ## v3 (2026-11-29, not printed)
 
 Made more like the Handy holder, on request: v2 was a short block (73 mm deep, flat-cut top) with
@@ -17,7 +37,7 @@ Build note: on this longer loaf, cutting the channel after the pocket (as v2 did
 exact boolean return the channel block itself instead of the loaf minus it. The channel is now cut
 first, then the pocket.
 
-`gush_holder_v3_vs_handy.png` shows v3 beside the Handy holder (made by `render_compare.py`).
+`versions/gush_holder_v3_vs_handy.png` shows v3 beside the Handy holder (made by `render_compare.py`).
 
 ## v2 (2026-11-29, not printed)
 
