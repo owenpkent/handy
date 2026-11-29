@@ -1,5 +1,33 @@
 # Gush holder changelog
 
+## v5 (2026-11-29, not printed)
+
+Restyled on request: "smooth edges, low poly industrial design". The layout is v4's (tube pointing
+down a 30° ramp onto a U lip, hump at the high end, 42 mm holes at both ends). The form changes:
+
+- The body is a faceted D (five flat planes per side instead of a curve), with 8 mm chamfers round
+  both end faces.
+- The channel is a 16-sided prism, flat floor facet, its side facets in the same plane as the
+  straight walls above the axis. The end holes are 12-sided, flat at axis height.
+- Edges are rounded in two passes: 3 mm on the body's own edges before any cut, then 1 mm on the
+  rims the cuts leave. Edges on the bed stay square so the first layer is flat.
+
+Measured from the STL: 130.0 x 129.0 x 81.0 mm, channel 56.0 mm across its side facets at z 45, 60
+and 75, lip 4.8 mm thick at z 20, lip hole and hump hole 42 mm across the flats, hump walls 19.1 to
+33.5 mm off centre at z 75. Volume 868 cm³. NONMANIFOLD 0, and no zero-width or odd crossings in
+2,700 slice lines (every 0.5 mm of height, 34 lines).
+
+Build notes, all from drafts of this version:
+- A Bevel modifier with clamp-overlap on shrank the whole bevel to fit the narrowest gap: it came
+  out near zero. Both passes run `bmesh.ops.bevel` with clamp off.
+- Rounding cut rims folded paper-thin flaps wherever a cut left a sliver: a channel prism corner at
+  axis height 0.2 mm inside the walls, the same with the 12-sided hole 1 mm under the walls' start,
+  and short edges where the hump hole meets the channel end. Fixed by putting flat facets at axis
+  height, skipping cut edges under 2 mm, and skipping cut edges above 78 mm (the hump is very thin
+  at its top). The slice scan for zero-width crossings is what found them; NONMANIFOLD stayed 0.
+
+`gush_holder_v5_iso.png` and `gush_holder_v5_side.png` are shaded renders (`render_shaded.py`).
+
 ## v4 (2026-11-29, not printed)
 
 Two changes, both from Owen. (1) Flip the pod so it points down the ramp, with the hump at the
