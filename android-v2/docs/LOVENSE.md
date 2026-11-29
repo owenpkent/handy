@@ -64,6 +64,18 @@ Enable notifications on RX (CCCD `0x2902`). **Which service the Gush 2 uses is s
 
 **Velocity mapping.** The app's speed scale 0..100 maps to `Vibrate:` level `round(v * 20 / 100)`, with any v > 0 giving at least 1. Writes are deduplicated, since a glide sends many 1-point steps. **Max speed is stored per device** (`lovense_max_speed`, default 100). The Handy's cap is a low stroke-speed comfort limit, and applying it to the toy would pin vibration at level 1 to 2 of 20.
 
+**Pacing: at least 100 ms between writes.** Lovense's own guide (below) says the firmware needs at least 100 ms between commands and **silently drops** a faster one: the write succeeds, nothing errors, the toy just ignores it. Our glides send 1-point steps as close as 55 ms apart, so before this fix a speed change could be lost, and so could the final `Vibrate:0;` of a wind-down or the zeros sent on disconnect. From the release after v0.24, every write in `LovenseBleTransport` goes through one paced path (`MIN_WRITE_GAP_MS = 100`). Speed changes that queue up inside one gap coalesce, so only the newest is written. A stop never coalesces away. Covered by two tests in `LovenseBleTransportTest`.
+
+### What Lovense's own GitHub says (checked 2026-11-29)
+
+We read all seven repos at [github.com/lovense](https://github.com/lovense). There is very little on raw BLE, and **nothing on the Gush 2 or its oscillation**.
+
+- **Raw BLE** is only in `lovense-agent-skills` (MIT). It gives the gen 3 suffix as `-0023-4bd4-bbd5-a6920e4c5653`, with the service prefix built from the model letter (hex of the ASCII letter, then `300001`; TX `...02`, RX `...03`). It filters names on `LVS-` only, documents just `Vibrate:N;`, `Battery;` and `PowerOff;`, uses write-with-response, sends `Vibrate:0;` before disconnecting, and falls back to "any writable characteristic" when the service is unknown. Our matcher already accepts all of this.
+- **Gush 2 service, best guess:** the two-letter model code `EZ` is `45 5a` in ASCII, and `455a0001` is in Buttplug's list. So the Gush 2 is probably `455a0001-0023-...` (or, by the one-letter rule, `45300001-0023-...`). Both are accepted from v0.24. Still unconfirmed until the connect log shows it.
+- **Commands:** the native SDKs (Android, iOS, Windows) list vibrate, rotate (with direction), air pump, `Vibrate1` / `Vibrate2` (two motors), lights, battery, device type, movement tracking and presets. There is **no oscillate, thrusting or depth** command there. The cloud and LAN APIs add `Thrusting`, `Fingering`, `Suction` and `Pump` actions, but those are server-side names for other models, not BLE strings, and the Gush 2 is not in their toy lists. The probe list in the toy test panel stays as it is.
+- **Not documented anywhere official:** `AutoSwith`, `GetAS`, the `DeviceType;` reply format, firmware notes, MTU, the idle shut-off timer and keep-alive guidance. Our design there is neither confirmed nor contradicted.
+- **License warning.** The `lovense-developer` docs repo is under the "Lovense Source License", which forbids use in products that work with hardware Lovense did not make or authorize. This app also drives the Handy, so **do not copy text or code from that repo**. Plain protocol facts (UUIDs, command names) are fine. `lovense-agent-skills` is MIT. The SDK repos are READMEs only (no library to inspect) and need a developer token.
+
 ---
 
 ## Gush 2: oscillation is undocumented
@@ -143,6 +155,7 @@ Why it matters here:
 - Lovense BLE protocol: https://buttplug.io/stpihkal/protocols/lovense/
 - Buttplug's Lovense device config (the full service UUID list and model codes): https://raw.githubusercontent.com/buttplugio/buttplug/master/crates/buttplug_server_device_config/device-config/protocols/lovense.yml
 - Buttplug's Lovense protocol code: https://github.com/buttplugio/buttplug/tree/master/crates/buttplug_server/src/device/protocol_impl/lovense
+- Lovense's GitHub org (see "What Lovense's own GitHub says"): https://github.com/lovense, raw BLE in https://github.com/lovense/lovense-agent-skills
 - Kinky Makers (nothing Lovense-related): https://github.com/KinkyMakers
 - Community protocol notes: https://github.com/kerstz/lovense-remote/blob/main/docs/research/lovense-ble-protocol.md
 - Gush 2: https://futureofsex.net/sex-tech/lovense-gush-2-review-enjoy-the-embrace-of-this-newest-male-massager/, https://manuals.plus/asin/B0DJ2M34XF, https://manuals.plus/asin/B0DSPNGLVN

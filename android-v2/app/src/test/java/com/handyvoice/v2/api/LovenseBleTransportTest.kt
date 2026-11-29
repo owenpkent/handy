@@ -5,6 +5,7 @@ package com.handyvoice.v2.api
 import com.handyvoice.v2.dispatch.HumanizeEngine
 import com.handyvoice.v2.dispatch.PatternEngine
 import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.async
 import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.TestScope
@@ -70,6 +71,7 @@ class LovenseBleTransportTest {
             if (rejectNextWrite) { rejectNextWrite = false; return WriteResult.REJECTED }
             if (busy) return WriteResult.REJECTED
             port.writes += text
+            port.writeTimes += port.now()
             if (text == dropOnCommand) {
                 port.dropLink(this)
                 return WriteResult.OK
@@ -103,6 +105,8 @@ class LovenseBleTransportTest {
         var scanCount = 0
         val opened = mutableListOf<String>()
         val writes = mutableListOf<String>()
+        val writeTimes = mutableListOf<Long>() // virtual time of each write, same order as writes
+        var now: () -> Long = { 0L }
         var motor = 0
         var current: FakeSession? = null
 
@@ -135,6 +139,8 @@ class LovenseBleTransportTest {
             clock = { scope.testScheduler.currentTime },
         )
         val api = HandyV2ApiClient(transport)
+
+        init { port.now = { scope.testScheduler.currentTime } }
     }
 
     // ---- 1. AutoSwith --------------------------------------------------------
@@ -215,6 +221,7 @@ class LovenseBleTransportTest {
     fun rejectedZeroWrite_isNotCachedAndRetrySends() = runTest {
         val e = Env(this)
         assertTrue(e.api.connect())
+        advanceTimeBy(1_000) // let the paced connect-time keep-alive writes finish
         val t = e.transport
         assertTrue(t.start().ok)
 
@@ -426,6 +433,7 @@ class LovenseBleTransportTest {
     fun probe_rejectsAnythingNotOnTheAllowList_andSendsNothing() = runTest {
         val e = Env(this)
         assertTrue(e.api.connect())
+        advanceTimeBy(1_000) // let the paced connect-time keep-alive writes finish
         runCurrent()
         val mark = e.port.writes.size
         for (cmd in listOf("PowerOff;", "Vibrate:21;", "Battery;", "Vibrate:5;Vibrate:6;", "AutoSwith:On:Off;")) {
@@ -513,6 +521,7 @@ class LovenseBleTransportTest {
     fun keepAlive_intervalChange_appliesWithoutReconnect() = runTest {
         val e = Env(this)
         assertTrue(e.api.connect())
+        advanceTimeBy(1_000) // let the paced connect-time keep-alive writes finish
         runCurrent()
         e.transport.setKeepAlive(KeepAliveMode.BATTERY_ONLY, 300)
         runCurrent()
@@ -639,19 +648,21 @@ class LovenseBleTransportTest {
         assertEquals("C:11:0082059AD3BD;", d0.deviceTypeReply)
         assertEquals("OK;", d0.autoSwithReply)
         assertEquals("1:0;", d0.getAsReply)
-        assertEquals(0L, d0.connectedAtMs)
+        // Setup is three paced writes (DeviceType, AutoSwith, GetAS) from t = 0.
+        val c = 2 * LovenseBleTransport.MIN_WRITE_GAP_MS
+        assertEquals(c, d0.connectedAtMs)
         assertNull(d0.lastMotionAtMs)
 
         advanceTimeBy(5_000)
         assertTrue(e.api.start())
         assertTrue(e.api.setSpeed(60))
-        assertEquals(5_000L, e.api.toyDiagnostics()!!.lastMotionAtMs)
+        assertEquals(c + 5_000L, e.api.toyDiagnostics()!!.lastMotionAtMs)
 
         advanceTimeBy(10_000)
         e.port.dropLink(e.port.current!!)
         runCurrent()
         val d1 = e.api.toyDiagnostics()!!
-        assertEquals(15_000L, d1.disconnectedAtMs)
+        assertEquals(c + 15_000L, d1.disconnectedAtMs)
         assertEquals(true, d1.disconnectUnexpected)
         val rec = com.handyvoice.v2.ui.ToyLabFormat.recordFrom(d1)!!
         assertEquals(15_000L, rec.connectedMs)
@@ -665,5 +676,50 @@ class LovenseBleTransportTest {
         assertTrue(e.api.connect())
         e.api.disconnect()
         assertEquals(false, e.api.toyDiagnostics()!!.disconnectUnexpected)
+    }
+
+    // ---- 11. write pacing (firmware drops commands < 100 ms apart) ----------------------
+
+    @Test
+    fun everyWrite_isAtLeastTheMinimumGapAfterThePrevious() = runTest {
+        val e = Env(this)
+        assertTrue(e.api.connect())
+        assertTrue(e.api.start())
+        for (v in listOf(20, 40, 60, 80, 100)) e.api.setSpeed(v)
+        e.api.rampStop()
+        e.api.disconnect()
+        val t = e.port.writeTimes
+        assertTrue("expected setup, motion and stop writes: ${e.port.writes}", t.size > 8)
+        for (i in 1 until t.size) {
+            val gap = t[i] - t[i - 1]
+            assertTrue(
+                "write $i (${e.port.writes[i]}) only $gap ms after the previous",
+                gap >= LovenseBleTransport.MIN_WRITE_GAP_MS,
+            )
+        }
+        assertEquals(0, e.port.motor)
+    }
+
+    @Test
+    fun queuedSpeedChanges_coalesceToTheNewest_andAQueuedStopStillLands() = runTest {
+        val e = Env(this)
+        assertTrue(e.api.connect())
+        assertTrue(e.transport.start().ok)
+        assertTrue(e.transport.setVelocity(25).ok)
+        val mark = e.port.writes.size
+
+        // Three changes queue up inside one write gap: only the newest is written.
+        listOf(50, 60, 100).map { v -> launch { e.transport.setVelocity(v) } }.forEach { it.join() }
+        val vib = e.port.writes.drop(mark).filter { it.startsWith("Vibrate:") }
+        assertEquals(listOf(LovenseProtocol.vibrate(20)), vib)
+        assertEquals(20, e.port.motor)
+
+        // A stop queued behind a speed change is never coalesced away.
+        val speed = launch { e.transport.setVelocity(80) }
+        val stop = async { e.transport.stop() }
+        speed.join()
+        assertTrue(stop.await().ok)
+        assertEquals(0, e.port.motor)
+        assertEquals(LovenseProtocol.vibrate(0), e.port.writes.last { it.startsWith("Vibrate:") })
     }
 }
