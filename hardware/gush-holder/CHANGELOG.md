@@ -1,5 +1,30 @@
 # Gush holder changelog
 
+## v6 (2026-11-29, not printed)
+
+v5 "doesn't look cool": its facets ran the full length, so it read as a boxy extrusion. After
+collecting references ([REFERENCES.md](REFERENCES.md)), Owen picked the sculptural low-poly
+direction. The body is now a "rock": the convex hull of jittered points on six stacked rings
+(seed 7), leaning toward the high end, with irregular triangular facets that each catch the light
+differently. The layout is v5's: the tube points down a 30° ramp in a clean 16-sided channel, onto
+a U lip, with a 42 mm hole through the lip. The tube's high end now stands clear of the rock, so
+the hump hole cuts nothing.
+
+Measured from the STL: 132.0 x 125.8 x 84.4 mm, channel 56.0 mm across its side facets, lip 4.8 mm
+thick at z 20, channel walls at least 2.7 mm (at the low tip, z 35) and 10 to 13 mm at z 45 across
+the low end. Volume 565 cm³. NONMANIFOLD 0, no zero-width crossings in the slice scan.
+
+Build notes, from drafts of this version:
+- A 1.5 mm round on the rock before the cuts made near-flat slivers on its shallow seams, and the
+  channel cut came out non-manifold (7 edges). There is no pre-cut round now; the 1 mm pass after
+  the channel rounds every edge sharper than 30°, rock seams included.
+- Rounded, the lip hole's rim folded a paper-thin sheet where it leaves the rock's slanted face, so
+  the end holes are cut after the round and keep crisp rims.
+- The first rock leaned 0.18 mm/mm and left 1.2 mm channel walls at the low end; it now leans 0.12
+  with wider middle rings.
+
+`gush_holder_v6_iso.png` and `gush_holder_v6_side.png` are shaded renders.
+
 ## v5 (2026-11-29, not printed)
 
 Restyled on request: "smooth edges, low poly industrial design". The layout is v4's (tube pointing
