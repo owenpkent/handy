@@ -1,5 +1,20 @@
 # Gush holder changelog
 
+## v12 (2026-12-05, not printed)
+
+"Smooth edges, optimize for printing." Same shape as v11. All the cuts now come first and the
+rounding last: every edge sharper than 20° is rounded 2 mm (v11: 1 mm on edges over 30°, with the
+stopper, the hole rims and the top of the hump left sharp), and the bed edge gets a 0.4 mm chamfer
+against elephant's foot. The bevel alone folds a few thin slivers where rounds meet, so a 0.3 mm
+voxel remesh then rebuilds the surface as one clean solid, decimated to 5% (66k triangles).
+
+Print check on the STL: no down-facing surface steeper than 45° except the 0.4 mm bed chamfer, so no
+supports; bed face 105 cm², flat. 131.3 x 128.1 x 84.6 mm, 587 cm³, NONMANIFOLD 0, no sheets,
+`CLASH_mm3` 0.1.
+
+Build notes: 0.6 mm of bed chamfer folded a sliver at the high end, so it is 0.4. Rounding only
+edges over 2 mm long (as before) left the lofted channel's rim ragged, so every edge is rounded now.
+
 ## v11 (2026-12-05, not printed)
 
 Owen: the toy is 53 wide toward both ends, not just the back. The front of the channel is now 57
