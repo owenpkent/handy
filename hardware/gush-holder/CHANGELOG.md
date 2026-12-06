@@ -1,5 +1,18 @@
 # Gush holder changelog
 
+## v9 (2026-12-05, not printed)
+
+Owen: the toy gets narrower in the middle, and the 45 mm was measured there. So 45 is the waist,
+not the overall width, and the ends are wider (device model v4: 50 at the back, 48 at the front,
+both estimates). The channel's width now follows that outline: 47 mm at the waist (1 mm per side)
+and 52 mm at both ends (2 mm per side, looser because the end widths are guesses), held at 52 for
+the first 8 mm so its walls meet the low-end slot flush. The walls stay vertical, so the toy still
+lifts straight out. The channel is a loft of 42 sections instead of one convex hull.
+
+Measured from the STL: 132.0 x 128.5 x 86.3 mm, volume 600 cm³, NONMANIFOLD 0, no sheets in the
+vertical-line scan, `CLASH_mm3` 0.1 against device model v4. `gush_holder_v9_top.png` is the view
+from straight above.
+
 ## v8 (2026-12-05, not printed)
 
 Owen measured the Gush 2 at 104 x 45 x 73 mm (long x wide x tall), so it is an upright oval, not

@@ -4,9 +4,9 @@ A reference model of the Gush 2 itself, the BLE toy android-v2 drives (see
 [LOVENSE.md](../../android-v2/docs/LOVENSE.md)). Use it to check holder fits
 ([../gush-holder/](../gush-holder/)) and to show the device in renders. It is not meant for printing.
 
-![three quarter](gush2_device_v3_three_quarter.png)
+![three quarter](gush2_device_v4_three_quarter.png)
 
-## Shape (v3)
+## Shape (v4)
 
 The Gush 2 is an **open shell of soft silicone**, like a seashell: a thick C in section whose two
 wings curl up and nearly meet, leaving a mouth along the top. It is open at both ends, ribbed
@@ -17,7 +17,8 @@ magnetic charging pins. Two removable elastic bands (not modelled) loop round it
 
 v1 (in `versions/`) modelled it as a closed block with a tunnel. That was wrong; Owen's picture of
 Lovense's dimensioned render showed the real shape (v2). v3 keeps that shape but takes Owen's overall
-size, 104 long x 45 wide x 73 tall: much taller and a little narrower than v2's 106 x 51 x 54.
+size, 104 long x 45 wide x 73 tall: much taller and a little narrower than v2's 106 x 51 x 54. v4:
+the 45 is the waist, mid-length, where the toy is narrowest; it widens toward both ends.
 
 ## Dimensions
 
@@ -25,36 +26,38 @@ size, 104 long x 45 wide x 73 tall: much taller and a little narrower than v2's 
 |---|---|---|
 | Length | 104 mm | Owen |
 | Height at the back | 73 mm | Owen |
-| Width across, at the back | 45 mm | Owen |
+| Width at the waist, mid-length | 45 mm | Owen |
+| Width toward the back | 50 mm | estimate |
+| Width toward the front | 48 mm | estimate |
 | Opening | 33 mm | Lovense (dimensioned render) |
 | Fit range | 28 to 52 mm diameter | Lovense FAQ |
 | Height at the front | 64 mm | estimate (v2's front to back ratio) |
-| Width at the front | 42 mm, with a 2 mm waist mid-length | estimate |
 | Mouth | 9 mm between the lips at mid-height, 18 mm at the top, 2.5 mm off centre | estimate |
 | Cavity | 35 mm at the back, 33 mm at the front | estimate, from the opening |
-| Side wall at the cavity | 5 mm | from the model |
+| Side wall at the cavity | 6 mm at the back | from the model |
 | Floor under the ring pad | 28 mm | from the model (cavity centre kept at 62% of the height) |
-| Volume | 143 cm³ | from the model |
+| Volume | 162 cm³ | from the model |
 
-Every estimate is a constant at the top of `gush2_device_v3_current.py`. Still worth measuring: the
-front height, the mouth, and how high the opening sits (the floor under it is a guess, and at 73 mm
+Every estimate is a constant at the top of `gush2_device_v4_current.py`. Still worth measuring: the
+width near each end, the front height, the mouth, and how high the opening sits (the floor under it is a guess, and at 73 mm
 tall it is thick).
 
 ## Fit against the holder
 
-gush-holder v8 is built for v3: its channel is the lower half of this section (45 x 73) plus 1 mm,
-and its lip hole is centred on the bore. Its build places this STL in the channel and prints the
-overlap (`CLASH_mm3`, 0.1 mm³, tessellation only). v7 was sized for v2's round 54 mm tube.
+gush-holder v9 is built for v4: its channel is the lower half of this section plus clearance, its
+width following this outline (1 mm per side at the waist, 2 at the ends), and its lip hole is
+centred on the bore. Its build places this STL in the channel and prints the
+overlap (`CLASH_mm3`, 0.1 mm³, tessellation only). v8 assumed a straight 45 mm; v7 a round 54 mm tube.
 
 ## Files
 
-- `gush2_device_v3_current.py`: the build script. From the repo root:
-  `blender -b --python hardware/gush2-device/gush2_device_v3_current.py -- hardware/gush2-device/gush2_device_v3_current`
-- `gush2_device_v3_current.stl`: the body only. Y along the length (back at -Y), X across, Z up
+- `gush2_device_v4_current.py`: the build script. From the repo root:
+  `blender -b --python hardware/gush2-device/gush2_device_v4_current.py -- hardware/gush2-device/gush2_device_v4_current`
+- `gush2_device_v4_current.stl`: the body only. Y along the length (back at -Y), X across, Z up
   with the mouth at the top and the button face on z = 0.
-- `gush2_device_v3_current.blend`: body plus coloured pad, button and pins.
+- `gush2_device_v4_current.blend`: body plus coloured pad, button and pins.
 - `render_device.py`: shaded renders (`_three_quarter`, `_side`, `_front_end`).
-- `versions/`: v1 (closed block) and v2 (the render's 106 x 54 size).
+- `versions/`: v1 (closed block), v2 (the render's 106 x 54 size), v3 (45 as the overall width).
 
 Build notes: `H_BACK` is 73.4, not 73.5: at 73.5 the exact boolean emptied the body at the pad-ring
 cut (a coincident face). The lip round is off (`LIP_ROUND = 0`): every way of rounding the lips left ragged

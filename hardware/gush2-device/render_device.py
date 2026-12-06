@@ -18,7 +18,7 @@ sc.unit_settings.scale_length = 1.0
 cam_data = bpy.data.cameras.new("cam"); cam_data.lens = 85; cam_data.clip_end = 5000
 cam = bpy.data.objects.new("cam", cam_data); sc.collection.objects.link(cam); sc.camera = cam
 
-TARGET = Vector((0, 0, 34))   # rests on z = 0, 73 tall (v3)
+TARGET = Vector((0, 0, 34))   # rests on z = 0, 73 tall (v3 on)
 
 def shoot(pos, name):
     cam.location = pos
