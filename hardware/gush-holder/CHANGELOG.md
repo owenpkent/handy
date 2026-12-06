@@ -1,5 +1,20 @@
 # Gush holder changelog
 
+## v13 (2026-12-05, not printed)
+
+"Smooth more." v12 plus 300 smoothing passes (factor 0.5) on the 0.3 mm remeshed surface, before
+the decimate. Flat facets stay flat; every edge and corner rounds out to several mm, so it reads as a
+soft pebble rather than a cut rock. Vertices below 1.5 mm are held (weight ramping to full by 3 mm),
+so the bed face stays flat and the bottom edge does not curl up into an overhang.
+
+Measured: 130.7 x 127.5 x 83.9 mm, 586 cm³, NONMANIFOLD 0, no sheets, nothing down-facing steeper
+than 45° except the 0.4 mm bed chamfer. Stopper still 32 mm (31.3 at its rounded inner edge).
+`CLASH_mm3` 3.8: the smoothing nudges the concave corner between the channel floor and the stopper
+in by under a millimetre, against soft silicone.
+
+Build note: a 4 mm bevel instead (on every edge over 10°) crumpled the rock's small facets into
+creases; smoothing the remeshed surface is what works.
+
 ## v12 (2026-12-05, not printed)
 
 "Smooth edges, optimize for printing." Same shape as v11. All the cuts now come first and the
