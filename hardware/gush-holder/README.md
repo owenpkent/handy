@@ -10,49 +10,51 @@ versions are in `versions/` as `gush_holder_vN.*`, and `CHANGELOG.md` says what 
 make a new version, copy the current files into `versions/` without `_current`, `git mv` them to the
 new number, change the constants, rebuild, check the geometry, and add the changelog entry.
 
-## Current: v7 (not printed)
+## Current: v8 (not printed)
 
-![v7](gush_holder_v7_iso.png)
+![v8](gush_holder_v8_iso.png)
 
-A sculptural low-poly holder, like a cut rock (references in [REFERENCES.md](REFERENCES.md)). The
-body is the convex hull of jittered points on stacked rings, so its facets are irregular triangles
-that each catch the light differently; `SEED` at the top of the script picks the rock. The Gush 2 is
-a tube, **open at both ends** (54 mm outside, 33 mm bore). It points down a 30° ramp in a smooth
-round channel and rests on a U-shaped lip at the low end, which gravity holds it against. A
-42 mm hole through the lip keeps the low opening clear; the high end stands clear of the rock. The
-walls are straight above the axis, so the tube lifts straight out. Edges sharper than 30° are
-rounded 1 mm; the end-hole rims and the bed edges stay crisp.
+v7's sculptural low-poly rock (references in [REFERENCES.md](REFERENCES.md); `SEED` picks the rock),
+refitted to the Gush 2 at Owen's size, 104 long x 45 wide x 73 tall. The toy is not a round tube
+(v7 assumed 54 mm round) but an upright oval: an open silicone shell, bore 33 mm, mouth along the top
+(see [../gush2-device/](../gush2-device/)). It lies mouth up, back end (the tall end) down a 30° ramp,
+in a smooth U channel shaped like the lower half of its section, and rests on a U-shaped lip at the
+low end. A 42 mm hole through the lip, centred on the bore (which sits 9 mm above the section's
+middle), keeps the low opening clear; the high end stands clear of the rock. The walls are straight
+above the axis, so the toy lifts straight out. Cut edges are rounded 0.8 mm; the hole rims and the
+bed edges stay crisp.
 
 Measured from the STL with `W:\dev\3D-printing\tools\stl_check.py`:
 
 | | |
 |---|---|
-| Overall | 132.0 x 125.9 x 84.4 mm (X across, Y up the ramp, Z up) |
-| Channel | smooth round U, 56.0 mm wide (tube 54 + 1 mm per side), floor sloping 30° |
-| Lip | U-shaped, 4.8 mm thick, 6 mm of rim under the tube; 42 mm round hole |
-| Walls | at least 2.7 mm (the low tip), 10 to 13 mm at mid height across the low end |
-| Tube | axis 40 mm above the bed at the low end, 94 mm at the high end |
+| Overall | 132.0 x 128.6 x 86.3 mm (X across, Y up the ramp, Z up) |
+| Channel | 47.0 mm wide (toy 45 + 1 mm per side), floor 37.5 mm below the axis, sloping 30° |
+| Lip | 5 mm thick; 24 mm of rim under the toy's back end; 42 mm round hole on the bore |
+| Walls | about 36 mm at mid height across the low end |
+| Toy | section centre 48 mm above the bed at the low end, 101 mm at the high end |
+| Fit | the device model sits in it with 1.1 mm³ of overlap (`CLASH_mm3`, tessellation) |
 
-**The fit is a guess.** It was built from the spec sheet (106 mm long, 54 mm across, 33 mm opening)
-and from Owen's note that the toy is open at both ends. Before printing for real, measure the tube
-with calipers (outside diameter, bore, length, round or oval in section) and set `POD_D`,
-`OPENING_D` and `POD_L` at the top of the script.
+**The fit is only as good as the device model.** 104 x 45 x 73 are Owen's figures; the front height,
+the mouth and the bore height are estimates in [../gush2-device/](../gush2-device/). Check the bore
+height on the real toy before printing (it sets `BORE_UP_LOW`, the lip hole's centre).
 
 Print as exported, flat side down. No supports: the channel walls are vertical, the lip and hole
 are open on top, and the rock's lowest facets lean out only about 9°. PLA or PETG, 3 walls, 10 to
-15% gyroid (568 cm³ solid, a bulky part, not a lever).
+15% gyroid (607 cm³ solid, a bulky part, not a lever).
 
 Rebuild from the repo root (Blender 5.1):
 
 ```sh
-blender -b --python hardware/gush-holder/gush_holder_v7_current.py -- hardware/gush-holder/gush_holder_v7_current
+blender -b --python hardware/gush-holder/gush_holder_v8_current.py -- hardware/gush-holder/gush_holder_v8_current
 ```
 
-The script prints `NONMANIFOLD` (should be 0) and a `STEP` line per boolean. The `.blend` also holds
-a hidden stand-in of the pod (`GushStandIn`) to check the fit; it is not exported. For shaded renders:
+The script prints `NONMANIFOLD` (should be 0), a `STEP` line per boolean and `CLASH_mm3`. The
+`.blend` also holds a hidden stand-in (`GushStandIn`), the device model's STL placed in the channel;
+it is not exported. For shaded renders:
 
 ```sh
-blender -b hardware/gush-holder/gush_holder_v7_current.blend --python hardware/gush-holder/render_shaded.py -- W:/dev/handy/hardware/gush-holder/gush_holder_v7
+blender -b hardware/gush-holder/gush_holder_v8_current.blend --python hardware/gush-holder/render_shaded.py -- W:/dev/handy/hardware/gush-holder/gush_holder_v8
 ```
 
 ## Fresh design: concepts

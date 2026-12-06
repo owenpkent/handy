@@ -42,10 +42,9 @@ tall it is thick).
 
 ## Fit against the holder
 
-gush-holder v7 was built for v2: a round U channel of 28 mm radius for a 54 mm round tube. The v3
-section is 45 x 73, an upright oval, not a round tube. It is 11 mm narrower than the channel, so it
-would sit loose side to side, and at 73 tall it stands well above the channel walls. The holder needs
-a new version sized to this section before printing.
+gush-holder v8 is built for v3: its channel is the lower half of this section (45 x 73) plus 1 mm,
+and its lip hole is centred on the bore. Its build places this STL in the channel and prints the
+overlap (`CLASH_mm3`, 1.1 mm³, tessellation only). v7 was sized for v2's round 54 mm tube.
 
 ## Files
 

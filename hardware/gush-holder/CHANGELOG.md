@@ -1,5 +1,21 @@
 # Gush holder changelog
 
+## v8 (2026-12-05, not printed)
+
+Owen measured the Gush 2 at 104 x 45 x 73 mm (long x wide x tall), so it is an upright oval, not
+v7's 54 mm round tube (device model v3 in `../gush2-device/`). The rock outside is unchanged (seed
+7). The channel is now the lower half of the toy's section (a superellipse, exponent 2.6, like the
+device model) plus 1 mm, 47 mm wide and 37.5 mm deep below the axis, running straight up into the
+walls. The lip and hump holes (42 mm) are centred on the bore, 8.7 mm above the section centre at
+the back (low) end and 3.2 mm at the front, instead of on the section centre. The stand-in is now
+the device model's STL, back end down, and the build prints `CLASH_mm3` (1.1, tessellation only).
+
+Measured from the STL: 132.0 x 128.6 x 86.3 mm, lip rim 24 mm under the toy, walls about 36 mm at
+mid height. Volume 607 cm³. NONMANIFOLD 0.
+
+Build note: v7's 1.0 mm rim round left a mesh that the lip-hole cut then emptied (the exact solver
+returned nothing); 0.8 mm works.
+
 ## v7 (2026-11-29, not printed)
 
 "Make the inside smooth": the outside is v6's low-poly rock unchanged (seed 7), but the channel is
