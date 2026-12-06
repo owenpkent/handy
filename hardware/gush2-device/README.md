@@ -44,7 +44,7 @@ tall it is thick).
 
 gush-holder v8 is built for v3: its channel is the lower half of this section (45 x 73) plus 1 mm,
 and its lip hole is centred on the bore. Its build places this STL in the channel and prints the
-overlap (`CLASH_mm3`, 1.1 mm³, tessellation only). v7 was sized for v2's round 54 mm tube.
+overlap (`CLASH_mm3`, 0.1 mm³, tessellation only). v7 was sized for v2's round 54 mm tube.
 
 ## Files
 

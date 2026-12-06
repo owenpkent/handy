@@ -60,8 +60,7 @@ LOW_FACE_Y = -50.0    # where the low side of the rock is, at the tube's low end
 
 # Softening. Two passes, both with clamp-overlap OFF: with it on, Blender shrank the whole bevel to
 # fit the narrowest gap and it came out near zero (first v5 build).
-CUT_ROUND = 0.8       # round on the edges the cuts leave (channel and hole rims); 1.0 (v7) left a mesh the
-                      # lip-hole cut then emptied, with the v8 channel
+CUT_ROUND = 1.0       # round on the edges the cuts leave (channel and hole rims)
 CUT_MIN_LEN = 2.0     # skip cut edges shorter than this: rounding the short ones where the hump hole
                       # meets the channel end folded a paper-thin flap there (v5 draft)
 CUT_MAX_Z = 78.0      # and cut edges above this: the hump hole leaves the hump very thin at its top,
@@ -98,7 +97,7 @@ def obj(name, bm):
     ob = bpy.data.objects.new(name, me); sc.collection.objects.link(ob)
     return ob
 
-def hull(name, pts):
+def hull(name, pts, dissolve=True):
     bm = bmesh.new()
     res = bmesh.ops.convex_hull(bm, input=[bm.verts.new(p) for p in pts])
     # drop points that ended up inside the hull, and point every face outward: the exact solver
@@ -106,7 +105,8 @@ def hull(name, pts):
     loose = {g for g in res["geom_interior"] + res["geom_unused"] if isinstance(g, bmesh.types.BMVert)}
     bmesh.ops.delete(bm, geom=list(loose), context='VERTS')
     bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
-    bmesh.ops.dissolve_limit(bm, angle_limit=radians(0.5), verts=bm.verts, edges=bm.edges)
+    if dissolve:
+        bmesh.ops.dissolve_limit(bm, angle_limit=radians(0.5), verts=bm.verts, edges=bm.edges)
     return obj(name, bm)
 
 def report(name, op, target):
@@ -151,7 +151,10 @@ def u_channel(name, rw, rh, s0, s1, top_h):
             c, sn = cos(a), sin(a)
             pts.append(ax(s) + X*(rw*(abs(c)**e)*(1 if c >= 0 else -1)) + n*(rh*(abs(sn)**e)*(1 if sn >= 0 else -1)))
         pts += [ax(s) + X*(-rw) + n*top_h, ax(s) + X*rw + n*top_h]
-    return hull(name, pts)
+    # No dissolve: the superellipse's first floor points sit within 0.004 mm of the wall plane, and
+    # dissolving merged them into the wall, bending it 0.03 mm off the slot wall; the rim round then
+    # folded a sliver there (v8 draft).
+    return hull(name, pts, dissolve=False)
 
 def round_hole(name, r, s0, s1, up=0.0):
     """A smooth round hole along the pod axis, its centre `up` above the axis (a fine polygon, no
@@ -200,11 +203,14 @@ report("body", "HULL", body)
 # 2. Channel above the pod axis, from out through the low end face (the lip is a U under the tube's
 #    lower rim, so its hole has no overhanging arch) to just past the channel's high end. Cut
 #    BEFORE the channel prism (v3: cut after it, the exact solver returned the cutter itself).
-slot = [ax(s, h) + X*x for x in (-W_SLOT, W_SLOT) for s in (-80.0, s_end + 0.5) for h in (SLOT_FROM, 150)]
+# v8: the slot now stops 2 mm past the low end (not 0.5: that is where the lip hole ends) and the U runs all the way up (below). When the slot
+# ran the full length over a U that only reached U_TOP, the exact solver left a zero-thickness sheet
+# at the slot's floor across the middle of the channel (v8 draft: a "plane" over the channel).
+slot = [ax(s, h) + X*x for x in (-W_SLOT, W_SLOT) for s in (-80.0, 2.0) for h in (SLOT_FROM, 150)]
 boolean(body, hull("channel", slot), 'DIFFERENCE')
 
 # 3. Channel below the axis: the smooth U, from the lip to the hump.
-boolean(body, u_channel("channel_u", R, HH, 0.0, s_end, U_TOP), 'DIFFERENCE')
+boolean(body, u_channel("channel_u", R, HH, 0.0, s_end, 150.0), 'DIFFERENCE')
 
 # 4. Soften: 1 mm on every edge sharper than 30 deg (the channel rims and the rock's sharper seams),
 #    skipping the bed edges, edges under CUT_MIN_LEN and edges above CUT_MAX_Z.

@@ -21,7 +21,7 @@ refitted to the Gush 2 at Owen's size, 104 long x 45 wide x 73 tall. The toy is 
 in a smooth U channel shaped like the lower half of its section, and rests on a U-shaped lip at the
 low end. A 42 mm hole through the lip, centred on the bore (which sits 9 mm above the section's
 middle), keeps the low opening clear; the high end stands clear of the rock. The walls are straight
-above the axis, so the toy lifts straight out. Cut edges are rounded 0.8 mm; the hole rims and the
+above the axis, so the toy lifts straight out. Cut edges are rounded 1 mm; the hole rims and the
 bed edges stay crisp.
 
 Measured from the STL with `W:\dev\3D-printing\tools\stl_check.py`:
@@ -33,7 +33,7 @@ Measured from the STL with `W:\dev\3D-printing\tools\stl_check.py`:
 | Lip | 5 mm thick; 24 mm of rim under the toy's back end; 42 mm round hole on the bore |
 | Walls | about 36 mm at mid height across the low end |
 | Toy | section centre 48 mm above the bed at the low end, 101 mm at the high end |
-| Fit | the device model sits in it with 1.1 mm³ of overlap (`CLASH_mm3`, tessellation) |
+| Fit | the device model sits in it with 0.1 mm³ of overlap (`CLASH_mm3`, tessellation) |
 
 **The fit is only as good as the device model.** 104 x 45 x 73 are Owen's figures; the front height,
 the mouth and the bore height are estimates in [../gush2-device/](../gush2-device/). Check the bore

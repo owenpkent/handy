@@ -8,13 +8,19 @@ v7's 54 mm round tube (device model v3 in `../gush2-device/`). The rock outside 
 device model) plus 1 mm, 47 mm wide and 37.5 mm deep below the axis, running straight up into the
 walls. The lip and hump holes (42 mm) are centred on the bore, 8.7 mm above the section centre at
 the back (low) end and 3.2 mm at the front, instead of on the section centre. The stand-in is now
-the device model's STL, back end down, and the build prints `CLASH_mm3` (1.1, tessellation only).
+the device model's STL, back end down, and the build prints `CLASH_mm3` (0.1, tessellation only).
 
 Measured from the STL: 132.0 x 128.6 x 86.3 mm, lip rim 24 mm under the toy, walls about 36 mm at
 mid height. Volume 607 cm³. NONMANIFOLD 0.
 
-Build note: v7's 1.0 mm rim round left a mesh that the lip-hole cut then emptied (the exact solver
-returned nothing); 0.8 mm works.
+Build notes, from drafts of this version:
+- The first v8 left a zero-thickness sheet across the middle of the channel (Owen saw it as a plane
+  over the top): the slot's floor, 1 mm above the axis, survived the U cut. The U cutter now runs
+  straight up to the top and the slot only covers the low end (to 2 mm past it). Check for sheets by
+  counting surfaces on vertical lines through the STL: an odd count is a sheet.
+- The U cutter is no longer dissolved after the hull: its first floor points sit within 0.004 mm of
+  the wall, and merging them bent the wall 0.03 mm off the slot's, which the rim round folded into
+  a sliver and which made the lip-hole cut fail outright.
 
 ## v7 (2026-11-29, not printed)
 
