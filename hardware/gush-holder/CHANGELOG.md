@@ -1,5 +1,20 @@
 # Gush holder changelog
 
+## v10 (2026-12-05, not printed)
+
+Owen: the stopper should be 32 mm tall, and the toy is probably 50 at its narrowest and 53 at its
+widest (device model v5). The stopper is now set by `STOPPER_H`, channel floor to the bottom of the
+lip notch: the 42 mm lip hole sits so its lowest point is 32 up (v9: 25, centred on the estimated
+bore). The channel is 52 at the waist, 57 at the back and 56 at the front. The toy's full width is
+now reached where its end rounds begin (16 mm from the back, 8 from the front), in the device
+model and the channel alike.
+
+Measured from the STL: 132.0 x 128.8 x 85.3 mm, volume 590 cm³, NONMANIFOLD 0, no sheets,
+`CLASH_mm3` 0.1.
+
+Build note: rounded, the stopper's edges made the lip-hole cut return an empty body (or a
+non-manifold one), so edges before 5 mm along the axis (`LIP_KEEP_S`) stay crisp.
+
 ## v9 (2026-12-05, not printed)
 
 Owen: the toy gets narrower in the middle, and the 45 mm was measured there. So 45 is the waist,
