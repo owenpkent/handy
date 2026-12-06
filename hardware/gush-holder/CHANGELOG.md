@@ -1,0 +1,217 @@
+# Gush holder changelog
+
+## v13 (2026-12-05, not printed)
+
+"Smooth more." v12 plus 300 smoothing passes (factor 0.5) on the 0.3 mm remeshed surface, before
+the decimate. Flat facets stay flat; every edge and corner rounds out to several mm, so it reads as a
+soft pebble rather than a cut rock. Vertices below 1.5 mm are held (weight ramping to full by 3 mm),
+so the bed face stays flat and the bottom edge does not curl up into an overhang.
+
+Measured: 130.7 x 127.5 x 83.9 mm, 586 cm³, NONMANIFOLD 0, no sheets, nothing down-facing steeper
+than 45° except the 0.4 mm bed chamfer. Stopper still 32 mm (31.3 at its rounded inner edge).
+`CLASH_mm3` 3.8: the smoothing nudges the concave corner between the channel floor and the stopper
+in by under a millimetre, against soft silicone.
+
+Build note: a 4 mm bevel instead (on every edge over 10°) crumpled the rock's small facets into
+creases; smoothing the remeshed surface is what works.
+
+## v12 (2026-12-05, not printed)
+
+"Smooth edges, optimize for printing." Same shape as v11. All the cuts now come first and the
+rounding last: every edge sharper than 20° is rounded 2 mm (v11: 1 mm on edges over 30°, with the
+stopper, the hole rims and the top of the hump left sharp), and the bed edge gets a 0.4 mm chamfer
+against elephant's foot. The bevel alone folds a few thin slivers where rounds meet, so a 0.3 mm
+voxel remesh then rebuilds the surface as one clean solid, decimated to 5% (66k triangles).
+
+Print check on the STL: no down-facing surface steeper than 45° except the 0.4 mm bed chamfer, so no
+supports; bed face 105 cm², flat. 131.3 x 128.1 x 84.6 mm, 587 cm³, NONMANIFOLD 0, no sheets,
+`CLASH_mm3` 0.1.
+
+Build notes: 0.6 mm of bed chamfer folded a sliver at the high end, so it is 0.4. Rounding only
+edges over 2 mm long (as before) left the lofted channel's rim ragged, so every edge is rounded now.
+
+## v11 (2026-12-05, not printed)
+
+Owen: the toy is 53 wide toward both ends, not just the back. The front of the channel is now 57
+like the back (v10: 56); device model v6. Otherwise v10. Measured: 132.0 x 128.8 x 85.3 mm,
+volume 590 cm³, NONMANIFOLD 0, no sheets, `CLASH_mm3` 0.1.
+
+## v10 (2026-12-05, not printed)
+
+Owen: the stopper should be 32 mm tall, and the toy is probably 50 at its narrowest and 53 at its
+widest (device model v5). The stopper is now set by `STOPPER_H`, channel floor to the bottom of the
+lip notch: the 42 mm lip hole sits so its lowest point is 32 up (v9: 25, centred on the estimated
+bore). The channel is 52 at the waist, 57 at the back and 56 at the front. The toy's full width is
+now reached where its end rounds begin (16 mm from the back, 8 from the front), in the device
+model and the channel alike.
+
+Measured from the STL: 132.0 x 128.8 x 85.3 mm, volume 590 cm³, NONMANIFOLD 0, no sheets,
+`CLASH_mm3` 0.1.
+
+Build note: rounded, the stopper's edges made the lip-hole cut return an empty body (or a
+non-manifold one), so edges before 5 mm along the axis (`LIP_KEEP_S`) stay crisp.
+
+## v9 (2026-12-05, not printed)
+
+Owen: the toy gets narrower in the middle, and the 45 mm was measured there. So 45 is the waist,
+not the overall width, and the ends are wider (device model v4: 50 at the back, 48 at the front,
+both estimates). The channel's width now follows that outline: 47 mm at the waist (1 mm per side)
+and 52 mm at both ends (2 mm per side, looser because the end widths are guesses), held at 52 for
+the first 8 mm so its walls meet the low-end slot flush. The walls stay vertical, so the toy still
+lifts straight out. The channel is a loft of 42 sections instead of one convex hull.
+
+Measured from the STL: 132.0 x 128.5 x 86.3 mm, volume 600 cm³, NONMANIFOLD 0, no sheets in the
+vertical-line scan, `CLASH_mm3` 0.1 against device model v4. `gush_holder_v9_top.png` is the view
+from straight above.
+
+## v8 (2026-12-05, not printed)
+
+Owen measured the Gush 2 at 104 x 45 x 73 mm (long x wide x tall), so it is an upright oval, not
+v7's 54 mm round tube (device model v3 in `../gush2-device/`). The rock outside is unchanged (seed
+7). The channel is now the lower half of the toy's section (a superellipse, exponent 2.6, like the
+device model) plus 1 mm, 47 mm wide and 37.5 mm deep below the axis, running straight up into the
+walls. The lip and hump holes (42 mm) are centred on the bore, 8.7 mm above the section centre at
+the back (low) end and 3.2 mm at the front, instead of on the section centre. The stand-in is now
+the device model's STL, back end down, and the build prints `CLASH_mm3` (0.1, tessellation only).
+
+Measured from the STL: 132.0 x 128.6 x 86.3 mm, lip rim 24 mm under the toy, walls about 36 mm at
+mid height. Volume 607 cm³. NONMANIFOLD 0.
+
+Build notes, from drafts of this version:
+- The first v8 left a zero-thickness sheet across the middle of the channel (Owen saw it as a plane
+  over the top): the slot's floor, 1 mm above the axis, survived the U cut. The U cutter now runs
+  straight up to the top and the slot only covers the low end (to 2 mm past it). Check for sheets by
+  counting surfaces on vertical lines through the STL: an odd count is a sheet.
+- The U cutter is no longer dissolved after the hull: its first floor points sit within 0.004 mm of
+  the wall, and merging them bent the wall 0.03 mm off the slot's, which the rim round folded into
+  a sliver and which made the lip-hole cut fail outright.
+
+## v7 (2026-11-29, not printed)
+
+"Make the inside smooth": the outside is v6's low-poly rock unchanged (seed 7), but the channel is
+now a smooth round U instead of a 16-sided prism, and the lip hole is round instead of 12-sided.
+The U is one convex cutter (a 96-segment half circle under the axis running straight up into the
+walls), so there is no seam between floor and walls for the edge round to fold over. Its walls
+overlap the slot walls from 1 to 3 mm above the axis, in the same plane.
+
+Measured from the STL: 132.0 x 125.9 x 84.4 mm, channel 56.0 mm wide (tube 54 + 1 mm per side),
+lip 4.8 mm thick at z 20, lip hole 42 mm round. Volume 568 cm³. NONMANIFOLD 0. The slice scan's
+only hits are lines meeting a shared edge (three identical values that move when the line moves),
+not flaps.
+
+`gush_holder_v7_iso.png` and `gush_holder_v7_side.png` are shaded renders.
+
+## v6 (2026-11-29, not printed)
+
+v5 "doesn't look cool": its facets ran the full length, so it read as a boxy extrusion. After
+collecting references ([REFERENCES.md](REFERENCES.md)), Owen picked the sculptural low-poly
+direction. The body is now a "rock": the convex hull of jittered points on six stacked rings
+(seed 7), leaning toward the high end, with irregular triangular facets that each catch the light
+differently. The layout is v5's: the tube points down a 30° ramp in a clean 16-sided channel, onto
+a U lip, with a 42 mm hole through the lip. The tube's high end now stands clear of the rock, so
+the hump hole cuts nothing.
+
+Measured from the STL: 132.0 x 125.8 x 84.4 mm, channel 56.0 mm across its side facets, lip 4.8 mm
+thick at z 20, channel walls at least 2.7 mm (at the low tip, z 35) and 10 to 13 mm at z 45 across
+the low end. Volume 565 cm³. NONMANIFOLD 0, no zero-width crossings in the slice scan.
+
+Build notes, from drafts of this version:
+- A 1.5 mm round on the rock before the cuts made near-flat slivers on its shallow seams, and the
+  channel cut came out non-manifold (7 edges). There is no pre-cut round now; the 1 mm pass after
+  the channel rounds every edge sharper than 30°, rock seams included.
+- Rounded, the lip hole's rim folded a paper-thin sheet where it leaves the rock's slanted face, so
+  the end holes are cut after the round and keep crisp rims.
+- The first rock leaned 0.18 mm/mm and left 1.2 mm channel walls at the low end; it now leans 0.12
+  with wider middle rings.
+
+`gush_holder_v6_iso.png` and `gush_holder_v6_side.png` are shaded renders.
+
+## v5 (2026-11-29, not printed)
+
+Restyled on request: "smooth edges, low poly industrial design". The layout is v4's (tube pointing
+down a 30° ramp onto a U lip, hump at the high end, 42 mm holes at both ends). The form changes:
+
+- The body is a faceted D (five flat planes per side instead of a curve), with 8 mm chamfers round
+  both end faces.
+- The channel is a 16-sided prism, flat floor facet, its side facets in the same plane as the
+  straight walls above the axis. The end holes are 12-sided, flat at axis height.
+- Edges are rounded in two passes: 3 mm on the body's own edges before any cut, then 1 mm on the
+  rims the cuts leave. Edges on the bed stay square so the first layer is flat.
+
+Measured from the STL: 130.0 x 129.0 x 81.0 mm, channel 56.0 mm across its side facets at z 45, 60
+and 75, lip 4.8 mm thick at z 20, lip hole and hump hole 42 mm across the flats, hump walls 19.1 to
+33.5 mm off centre at z 75. Volume 868 cm³. NONMANIFOLD 0, and no zero-width or odd crossings in
+2,700 slice lines (every 0.5 mm of height, 34 lines).
+
+Build notes, all from drafts of this version:
+- A Bevel modifier with clamp-overlap on shrank the whole bevel to fit the narrowest gap: it came
+  out near zero. Both passes run `bmesh.ops.bevel` with clamp off.
+- Rounding cut rims folded paper-thin flaps wherever a cut left a sliver: a channel prism corner at
+  axis height 0.2 mm inside the walls, the same with the 12-sided hole 1 mm under the walls' start,
+  and short edges where the hump hole meets the channel end. Fixed by putting flat facets at axis
+  height, skipping cut edges under 2 mm, and skipping cut edges above 78 mm (the hump is very thin
+  at its top). The slice scan for zero-width crossings is what found them; NONMANIFOLD stayed 0.
+
+`gush_holder_v5_iso.png` and `gush_holder_v5_side.png` are shaded renders (`render_shaded.py`).
+
+## v4 (2026-11-29, not printed)
+
+Two changes, both from Owen. (1) Flip the pod so it points down the ramp, with the hump at the
+high end as on the Handy holder. (2) The Gush 2 is **open at both ends** (a tube, 54 mm outside,
+33 mm bore), not an egg with one closed end, which v1 to v3 assumed.
+
+So the pocket is now a plain cylinder with flat ends (no dome). The pod rests on a U-shaped lip at the
+low end: gravity pushes it down the ramp onto the lip. The lip is open on top, like the channel, so
+its hole has no overhanging arch to print. There is a 42 mm hole along the axis through the lip and
+through the hump, so both open ends stay clear (4.5 mm all round past the 33 mm bore). The channel
+now runs out through the low end face.
+
+Measured from the STL: 130.0 x 129.0 x 80.7 mm, channel 56.0 mm wide at z 45 and 60, lip 4.8 mm
+thick at z 20, lip rim under the pod 6 mm wide (radius 21 to 27), hump 17.6 mm deep past the pod
+with the axis hole through it (hump walls 19.1 to 24.5 mm off centre at z 75), lip hole reaching
+5.4 mm above the bed at the low face. Pod axis at 40 mm (low end) to 94 mm (high end); the top of
+the pod stands above the loaf. Volume 815 cm³. NONMANIFOLD 0.
+
+`gush_holder_v4_vs_handy.png` shows v4 beside the Handy holder.
+
+## v3 (2026-11-29, not printed)
+
+Made more like the Handy holder, on request: v2 was a short block (73 mm deep, flat-cut top) with
+the pod overhanging its front. v3 takes the Handy holder's form and size: a rounded D-shaped loaf,
+130 x 129 x 81 mm, with the channel along its whole length. The pod's opening end is now flush with
+the far end face, and the material behind its closed end is a solid block 33 mm deep. The pocket's
+lowest point dropped from 14 to 10 mm above the bed, so the pod sits deeper. There is no flat top
+any more: the cheeks follow the curve up to the channel at 73 mm.
+
+Measured from the STL: 130.0 x 129.0 x 81.0 mm, channel 56.0 mm wide at z 50 and 70, cheek walls
+4.7 mm thick at z 70, pocket floor 10 mm above the bed, block behind the dome 33.5 mm deep at z 30.
+Volume 765 cm³. NONMANIFOLD 0.
+
+Build note: on this longer loaf, cutting the channel after the pocket (as v2 did) made Blender's
+exact boolean return the channel block itself instead of the loaf minus it. The channel is now cut
+first, then the pocket.
+
+`versions/gush_holder_v3_vs_handy.png` shows v3 beside the Handy holder (made by `render_compare.py`).
+
+## v2 (2026-11-29, not printed)
+
+Dropped the strap slot: the base under the channel is now solid. Nothing else changed.
+
+Measured from the STL: 124 x 72.7 x 68.0 mm, channel 56.0 mm wide, pocket floor's lowest point
+14 mm above the bed, solid from the bed up to the pocket floor at every point checked (z 3 and 9
+across the full width). Volume 369 cm³. NONMANIFOLD 0.
+
+## v1 (2026-11-29, not printed: replaced by v2 the same day)
+
+First version: a stand for the Lovense Gush 2, styled after `hardware/handy-holder/` (a D-shaped loaf with
+a straight-walled 30° channel). Built from the spec sheet only (106 mm long, 54 mm wide, 33 mm
+opening), not from a measured pod.
+
+Measured from the STL: 124 x 72.7 x 68.0 mm overall, a channel 56.0 mm wide at every height, the
+pocket floor's lowest point 14 mm above the bed, a 6.7 mm back stop, 7.7 mm flat cheek tops, and a
+27 x 4 mm strap tunnel at z 7 to 11 with 3 mm of floor above it. NONMANIFOLD 0.
+
+Build notes: the channel cut must not start exactly at the pocket's end (s = 0). There its back face
+runs through the dome's pole vertex and Blender's exact boolean returned junk (136 non-manifold
+edges, geometry up to z 284). It starts at s = 0.5 instead. The script prints each boolean's
+non-manifold count and z range (`STEP` lines) to catch this kind of failure.
