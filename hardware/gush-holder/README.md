@@ -10,9 +10,11 @@ versions are in `versions/` as `gush_holder_vN.*`, and `CHANGELOG.md` says what 
 make a new version, copy the current files into `versions/` without `_current`, `git mv` them to the
 new number, change the constants, rebuild, check the geometry, and add the changelog entry.
 
-## Current: v13 (not printed)
+## Current: v13 (ready to print, not yet printed)
 
 ![v13](gush_holder_v13_iso.png)
+
+Views: [three-quarter](gush_holder_v13_iso.png), [side](gush_holder_v13_side.png), [from above](gush_holder_v13_top.png).
 
 v7's sculptural low-poly rock (references in [REFERENCES.md](REFERENCES.md); `SEED` picks the rock),
 refitted to the Gush 2 at Owen's size: 104 long, 73 tall, 50 wide at its waist (mid-length), 53
@@ -35,7 +37,7 @@ Measured from the STL with `W:\dev\3D-printing\tools\stl_check.py`:
 | Overall | 130.7 x 127.5 x 83.9 mm (X across, Y up the ramp, Z up) |
 | Channel | 52 mm wide at the waist (toy 50 + 1 mm per side), 57 at both ends (toy 53 + 2 per side); floor 37.5 mm below the axis, sloping 30° |
 | Stopper | 5 mm thick, 32 mm tall at the notch (`STOPPER_H`; 31.3 at its rounded inner edge), arms 38.5 mm |
-| Walls | about 36 mm at mid height across the low end |
+| Walls | 25 to 36 mm thick across the middle of the channel (z 30 to 60) |
 | Toy | section centre 48 mm above the bed at the low end, 101 mm at the high end |
 | Fit | the device model sits in it with 3.8 mm³ of overlap (`CLASH_mm3`; the smoothing nudges the floor-to-stopper corner in) |
 
