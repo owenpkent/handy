@@ -1,5 +1,11 @@
 # Gush holder changelog
 
+## v11 (2026-12-05, not printed)
+
+Owen: the toy is 53 wide toward both ends, not just the back. The front of the channel is now 57
+like the back (v10: 56); device model v6. Otherwise v10. Measured: 132.0 x 128.8 x 85.3 mm,
+volume 590 cm³, NONMANIFOLD 0, no sheets, `CLASH_mm3` 0.1.
+
 ## v10 (2026-12-05, not printed)
 
 Owen: the stopper should be 32 mm tall, and the toy is probably 50 at its narrowest and 53 at its
