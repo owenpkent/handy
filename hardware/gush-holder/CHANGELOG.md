@@ -1,5 +1,19 @@
 # Gush holder changelog
 
+## v19 (2026-12-20, not printed)
+
+Owen on v18: "looks rough at the end, almost mouth like"; keep the shape (he likes the mouth look),
+make it smoother. v18 left the low end's edges (axially before `LIP_S`) unbevelled, so they were
+creases with crinkled corners, and the left channel wall had a rough patch there. v19 rounds every
+edge in one 2 mm pass, the low end included (the separate smaller stopper round, `LIP_R`, was for
+v13's 5 mm stopper and is gone), and adds 200 more smoothing passes on the first 25 mm along the
+axis (`END_RELAX_ITER`, `END_RELAX_TO`; weight fading over 15 mm and near the bed). Shape and
+placement as v18.
+
+Measured: 130.7 x 127.4 x 83.5 mm, 569 cm³, NONMANIFOLD 0, bed 105 cm², 1.0 mm² of down-facing specks
+steeper than 45°, `CLASH_mm3` 11.6. Stopper along the axis 20.7, 16.8, 11.6, 8.9 mm at 5, 15, 25,
+28 mm up.
+
 ## v18 (2026-12-20, not printed)
 
 Owen picked the taller stopper: the toy moves 5 mm back from the low edge (`LEVEL` 10, v17 15), and
