@@ -44,9 +44,9 @@ tall it is thick).
 
 ## Fit against the holder
 
-gush-holder v19 is built for v6: its channel is the lower half of this section plus clearance, its
-width following this outline (1 mm per side at the waist, 2 at the ends), and its stopper is the rock's
-edge, trimmed level 30 mm above the channel floor. Its build places this STL in the channel and prints the overlap (`CLASH_mm3`, 11.6 mm³: the
+gush-holder v20 is built for v6: its channel is the lower half of this section plus clearance, its
+width following this outline (1 mm per side at the waist, 2 at the ends), and its stopper is a rounded
+block 10 mm thick, 30 mm above the channel floor. Its build places this STL in the channel and prints the overlap (`CLASH_mm3`, 11.6 mm³: the
 surface smoothing nudges the rims in by under a
 millimetre). Earlier holders: v9 had a 45 waist, v8 a straight 45 mm, v7 a round 54 mm tube.
 

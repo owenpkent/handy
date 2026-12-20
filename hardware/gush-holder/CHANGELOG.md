@@ -1,5 +1,24 @@
 # Gush holder changelog
 
+## v20 (2026-12-20, not printed)
+
+Owen on v19, pointing at the stopper from the side: "this part needs work". The stopper was the
+rock left beyond the toy's end, trimmed level; its face against the toy (square to the 30° axis)
+met the trim in a sharp corner that read as a hook over the low wall. Rounding it failed five ways
+(filleted trim corners, a 40° plane bevel, 700 end-smoothing passes, a 45° flared trim, a sphere
+scoop, a 6 mm bevel on that edge: no change, a step left, a dent, or spikes), so v20 rebuilds it:
+the rock beyond the toy is trimmed 20 mm above the channel floor (`STOPPER_ROCK_TOP`) and a block
+is added on top, the hull of eight 5 mm spheres (`STOPPER_R`): 10 mm thick along the axis
+(`STOPPER_T`), up to 30 mm above the floor, 2 mm wider than the channel each side (`STOPPER_SIDE`),
+its foot sunk 15 mm into the base (`STOPPER_FOOT`) and clipped 0.3 mm above the bed. The lip hole
+and the v17 trim are gone. The U loft now starts 1 mm before the toy's end, inside the block. (A
+draft that ran it out through the low face left five non-manifold edges where two cutters met, and
+with one long cutter it cut a notch through the base at the bed.)
+
+Measured: 130.7 x 126.5 x 83.5 mm, 569 cm³, NONMANIFOLD 0, bed 105 cm², 1.4 mm² of down-facing specks
+steeper than 45°, `CLASH_mm3` 11.6. Stopper along the axis about 20.7, 16.8, 10.0, 7.8 mm at 5, 15,
+25, 28 mm up (draft build).
+
 ## v19 (2026-12-20, not printed)
 
 Owen on v18: "looks rough at the end, almost mouth like"; keep the shape (he likes the mouth look),
