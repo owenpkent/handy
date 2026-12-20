@@ -1,5 +1,22 @@
 # Gush holder changelog
 
+## v21 (2026-12-20, not printed)
+
+Owen on v20: blend the bar into the walls, and "should look organic". v20's bar stood on the rock
+like a towel bar, a knob from the side. Two drafts failed: shoulders ramping the bar's ends into
+the walls came out as boxy blocks, and a long apron stuck out as a flat tongue. v21 shapes the
+block itself into a lower lip: the hull now runs through nine stations across, its top arcing
+`STOPPER_DROP` (8 mm) lower toward the walls; it is 12 mm thick with 6 mm rounds; and its outer side
+slopes down and out to the bed (`STOPPER_APRON` 8 mm, `STOPPER_FLARE` 4 mm wider each side). Because
+the apron reaches past the rock's foot, the stopper joins whole and the body is cut at the bed
+(a foot clipped above the bed would leave a sliver of overhang); the bevel folded a few vertices up
+to 0.4 mm under the bed where the apron meets the rock's foot, so they are snapped back onto it
+after the decimate. Still a small dimple where the lip meets each wall.
+
+Measured: 130.7 x 130.4 x 83.8 mm, 577 cm³, NONMANIFOLD 0, bed 110 cm², 1.4 mm² of down-facing specks
+steeper than 45°, `CLASH_mm3` 11.6. Stopper along the axis 20.7, 22.7, 12.8, 7.9 mm at 5, 15, 25,
+28 mm up.
+
 ## v20 (2026-12-20, not printed)
 
 Owen on v19, pointing at the stopper from the side: "this part needs work". The stopper was the
