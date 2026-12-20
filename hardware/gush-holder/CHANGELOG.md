@@ -1,6 +1,20 @@
 # Gush holder changelog
 
-## v14 (2026-12-20, not printed)
+## v15 (2026-12-20, not printed)
+
+Owen: v14 fixed the wrong end; the problem is the stopper. In v13 the stopper was 5 mm thick only
+on paper: along the toy's axis there were 40 to 48 mm of rock behind it (measured by ray casts), so
+the toy's low end sat that far in from the outside. v15 is v13 again with one more cut: a plane
+square to the axis at the stopper's outer face (`LIP_T` past the toy's low end) takes off all the
+rock beyond it. The stopper is now 5.0 mm thick along the axis at 5, 15 and 25 mm above the floor,
+with nothing behind it. The cut face leans back 30° from vertical (its normal 30° below horizontal),
+so it still needs no supports. v14's slimming and lower toy are reverted.
+
+Measured: 130.7 x 109.9 x 83.9 mm (v13: 130.7 x 127.5 x 83.9), 445 cm³ (v13: 586), NONMANIFOLD 0,
+`CLASH_mm3` 3.8 (as v13). Bed face 60 cm² (v13: 105). Nothing down-facing steeper than 45° apart from
+the bed chamfer.
+
+## v14 (2026-12-20, not printed, wrong end)
 
 Owen: the part holding the toy is too thick and keeps it too far away. The rock is slimmed to hug
 the channel: rings 44 to 47 across instead of 64 to 67, leaning further toward the high end

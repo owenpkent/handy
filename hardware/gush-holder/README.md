@@ -10,15 +10,17 @@ versions are in `versions/` as `gush_holder_vN.*`, and `CHANGELOG.md` says what 
 make a new version, copy the current files into `versions/` without `_current`, `git mv` them to the
 new number, change the constants, rebuild, check the geometry, and add the changelog entry.
 
-## Current: v14 (ready to print, not yet printed)
+## Current: v15 (ready to print, not yet printed)
 
-![v14](gush_holder_v14_iso.png)
+![v15](gush_holder_v15_iso.png)
 
-Views: [three-quarter](gush_holder_v14_iso.png), [side](gush_holder_v14_side.png).
+Views: [three-quarter](gush_holder_v15_iso.png), [side](gush_holder_v15_side.png).
 
-v14 is v13 slimmed down (Owen: the part holding the toy was too thick and kept it too far away). The
-rock now hugs the channel, its walls 6 to 11 mm thick beside the toy (v13: 25 to 36), and the toy sits
-10 mm lower. The footprint shrank from 131 x 128 to 92 x 107 mm.
+v15 is v13 with the stopper end cut flat (Owen: the stopper end was too thick and kept the toy too
+far away). In v13 the "5 mm" stopper had 40 to 48 mm of rock behind it along the toy's axis; now a
+plane square to the axis cuts the rock off at the stopper's outer face, so the toy's low end is
+5 mm from the outside. That face leans back 30° and prints without supports. (v14 slimmed the side
+walls instead, the wrong end; it is in `versions/`.)
 
 v7's sculptural low-poly rock (references in [REFERENCES.md](REFERENCES.md); `SEED` picks the rock),
 refitted to the Gush 2 at Owen's size: 104 long, 73 tall, 50 wide at its waist (mid-length), 53
@@ -38,26 +40,26 @@ Measured from the STL with `W:\dev\3D-printing\tools\stl_check.py`:
 
 | | |
 |---|---|
-| Overall | 91.7 x 107.5 x 76.1 mm (X across, Y up the ramp, Z up) |
+| Overall | 130.7 x 109.9 x 83.9 mm (X across, Y up the ramp, Z up) |
 | Channel | 52 mm wide at the waist (toy 50 + 1 mm per side), 57 at both ends (toy 53 + 2 per side); floor 37.5 mm below the axis, sloping 30° |
-| Stopper | 5 mm thick, 32 mm tall at the notch (`STOPPER_H`; 31.3 at its rounded inner edge), arms 38.5 mm |
-| Walls | 6 to 11 mm thick beside the toy at its axis height (ray casts at 10 and 52 mm along it; the rock's jitter makes the two sides differ); floor 12.7 mm thick under the low end |
-| Toy | section centre 38.5 mm above the bed at the low end, 91 mm at the high end (`UNDER` 6, v13: 16) |
-| Fit | the device model sits in it with 1.7 mm³ of overlap (`CLASH_mm3`; the smoothing nudges the floor-to-stopper corner in) |
+| Stopper | 5 mm thick along the axis, with nothing behind it (v13: 40 to 48 mm of rock), 32 mm tall at the notch (`STOPPER_H`; 31.3 at its rounded inner edge), arms 38.5 mm |
+| Walls | 25 to 36 mm thick across the middle of the channel (z 30 to 60); at the toy's axis height 20 to 23 mm near the low end, 10 to 15 mid-length |
+| Toy | section centre 48 mm above the bed at the low end, 101 mm at the high end |
+| Fit | the device model sits in it with 3.8 mm³ of overlap (`CLASH_mm3`; the smoothing nudges the floor-to-stopper corner in) |
 
 **The fit is only as good as the device model.** 104 long, 73 tall, 50 at the waist, 53 at both ends
 and the 32 mm stopper are Owen's figures; the front height and the mouth are estimates in [../gush2-device/](../gush2-device/).
 
-Print as exported, flat side down (the bed face is 60 cm², flat at z = 0). **No supports**: apart
-from the 0.4 mm bed chamfer, no surface faces down steeper than 45° (checked on the STL: 1.2 mm² of decimation specks in all). PLA or
-PETG, 0.2 mm layers, 3 walls, 10 to 15% gyroid: it is 240 cm³ solid, so sparse infill keeps it to roughly
-90 to 110 g. A brim is not needed. The STL is about 51k
-triangles (2.5 MB), from the remesh.
+Print as exported, flat side down (the bed face is 60 cm², flat at z = 0; v13: 105, the end cut takes the rest). **No supports**: apart
+from the 0.4 mm bed chamfer, no surface faces down steeper than 45° (checked on the STL). PLA or
+PETG, 0.2 mm layers, 3 walls, 10 to 15% gyroid: it is 445 cm³ solid, so sparse infill keeps it to roughly
+150 to 190 g. A brim is not needed. The STL is about 67k
+triangles (3.4 MB), from the remesh.
 
 Rebuild from the repo root (Blender 5.1):
 
 ```sh
-blender -b --python hardware/gush-holder/gush_holder_v14_current.py -- hardware/gush-holder/gush_holder_v14_current
+blender -b --python hardware/gush-holder/gush_holder_v15_current.py -- hardware/gush-holder/gush_holder_v15_current
 ```
 
 The script prints `NONMANIFOLD` (should be 0), a `STEP` line per boolean, `CLASH_mm3`, and `THICK`
@@ -69,7 +71,7 @@ stray sheets, count surface crossings on vertical lines through the STL: an odd 
 it is not exported. For shaded renders:
 
 ```sh
-blender -b hardware/gush-holder/gush_holder_v14_current.blend --python hardware/gush-holder/render_shaded.py -- W:/dev/handy/hardware/gush-holder/gush_holder_v14
+blender -b hardware/gush-holder/gush_holder_v15_current.blend --python hardware/gush-holder/render_shaded.py -- W:/dev/handy/hardware/gush-holder/gush_holder_v15
 ```
 
 ## Fresh design: concepts
