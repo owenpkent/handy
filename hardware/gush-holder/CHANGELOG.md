@@ -1,6 +1,19 @@
 # Gush holder changelog
 
-## v16 (2026-12-20, not printed)
+## v17 (2026-12-20, not printed)
+
+Owen on v16: "looks sharp, mangled". Two places. The stopper was whatever rock lay beyond the toy's
+end: a peak where two facets met, with a crumpled tip. And the channel now ended inside the rock, so
+the hump hole bored a sharp notch and crescent rims through the high side. v17 trims the stopper
+straight across 24 mm above the channel floor (`STOPPER_TOP`; the rock behind it is 5.6 mm thick at
+25, 2 at 30), and runs the channel 80 mm on past the toy's high end (`CHANNEL_RUNOUT`), straight out
+of the rock, with no hump hole (it sat inside the runout). `LOFT_SECTIONS` 70 keeps the old spacing.
+Rock, toy placement and finish as v16.
+
+Measured: 130.7 x 127.5 x 83.4 mm, 577 cm³, NONMANIFOLD 0, bed 105 cm², 1.2 mm² of down-facing
+specks steeper than 45°, `CLASH_mm3` 12.9. Stopper 16 and 11.3 mm thick at 5 and 15 mm up.
+
+## v16 (2026-12-20, not printed, sharp)
 
 Owen: keep the rock's shape, just rest the toy closer to the edge: moved down the ramp, with a thin
 stopper lip at the edge. v13's rock, unchanged; the toy, channel, stopper and holes move together.
