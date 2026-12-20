@@ -10,17 +10,21 @@ versions are in `versions/` as `gush_holder_vN.*`, and `CHANGELOG.md` says what 
 make a new version, copy the current files into `versions/` without `_current`, `git mv` them to the
 new number, change the constants, rebuild, check the geometry, and add the changelog entry.
 
-## Current: v15 (ready to print, not yet printed)
+## Current: v16 (ready to print, not yet printed)
 
-![v15](gush_holder_v15_iso.png)
+![v16](gush_holder_v16_iso.png)
 
-Views: [three-quarter](gush_holder_v15_iso.png), [side](gush_holder_v15_side.png).
+Views: [three-quarter](gush_holder_v16_iso.png), [side](gush_holder_v16_side.png).
 
-v15 is v13 with the stopper end cut flat (Owen: the stopper end was too thick and kept the toy too
-far away). In v13 the "5 mm" stopper had 40 to 48 mm of rock behind it along the toy's axis; now a
-plane square to the axis cuts the rock off at the stopper's outer face, so the toy's low end is
-5 mm from the outside. That face leans back 30° and prints without supports. (v14 slimmed the side
-walls instead, the wrong end; it is in `versions/`.)
+v16 keeps v13's rock exactly and moves the toy to its low edge (Owen: rest the toy closer to the
+edge, the rock the same shape). The toy, channel, stopper and holes slide 20 mm down the 30° ramp
+(`SLIDE`, the most before the floor nears the bed: its lowest point is now 3.5 mm up) and then
+15 mm level toward the edge (`LEVEL`). In v13 the toy's low end had 40 to 48 mm of rock beyond it;
+now the stopper is the rock's edge: 5.6 mm thick 25 mm up the end face, 11 mm at 15 mm up, 16 mm at
+the bed-side corner where the base slopes out. Because the rock's edge is lower than v13's stopper,
+the stopper now ends about 30 mm up in the middle and 15 to 20 at the sides, which still covers the
+toy's thick floor under the bore (28 mm in the device model). (v14 slimmed the side walls, v15 cut
+the rock flat; both are in `versions/`.)
 
 v7's sculptural low-poly rock (references in [REFERENCES.md](REFERENCES.md); `SEED` picks the rock),
 refitted to the Gush 2 at Owen's size: 104 long, 73 tall, 50 wide at its waist (mid-length), 53
@@ -40,26 +44,26 @@ Measured from the STL with `W:\dev\3D-printing\tools\stl_check.py`:
 
 | | |
 |---|---|
-| Overall | 130.7 x 109.9 x 83.9 mm (X across, Y up the ramp, Z up) |
+| Overall | 130.7 x 127.5 x 83.3 mm (X across, Y up the ramp, Z up) |
 | Channel | 52 mm wide at the waist (toy 50 + 1 mm per side), 57 at both ends (toy 53 + 2 per side); floor 37.5 mm below the axis, sloping 30° |
-| Stopper | 5 mm thick along the axis, with nothing behind it (v13: 40 to 48 mm of rock), 32 mm tall at the notch (`STOPPER_H`; 31.3 at its rounded inner edge), arms 38.5 mm |
-| Walls | 25 to 36 mm thick across the middle of the channel (z 30 to 60); at the toy's axis height 20 to 23 mm near the low end, 10 to 15 mid-length |
-| Toy | section centre 48 mm above the bed at the low end, 101 mm at the high end |
-| Fit | the device model sits in it with 3.8 mm³ of overlap (`CLASH_mm3`; the smoothing nudges the floor-to-stopper corner in) |
+| Stopper | the rock's edge, 5.6 to 16 mm thick along the axis (v13: 40 to 48); it reaches about 30 mm up the toy's end in the middle and 15 to 20 at the sides, below `STOPPER_H` (32), since the rock is lower there |
+| Walls | 17 to 20 mm thick at the toy's axis height mid-length; near the low end the rock is below the axis, so only the floor and stopper hold it there |
+| Toy | section centre 38.5 mm above the bed at the low end, 91 mm at the high end; floor 3.5 mm above the bed at its lowest |
+| Fit | the device model sits in it with 12.9 mm³ of overlap (`CLASH_mm3`; the smoothing nudges the rims in by under a millimetre, against soft silicone) |
 
 **The fit is only as good as the device model.** 104 long, 73 tall, 50 at the waist, 53 at both ends
 and the 32 mm stopper are Owen's figures; the front height and the mouth are estimates in [../gush2-device/](../gush2-device/).
 
-Print as exported, flat side down (the bed face is 60 cm², flat at z = 0; v13: 105, the end cut takes the rest). **No supports**: apart
-from the 0.4 mm bed chamfer, no surface faces down steeper than 45° (checked on the STL). PLA or
-PETG, 0.2 mm layers, 3 walls, 10 to 15% gyroid: it is 445 cm³ solid, so sparse infill keeps it to roughly
-150 to 190 g. A brim is not needed. The STL is about 67k
-triangles (3.4 MB), from the remesh.
+Print as exported, flat side down (the bed face is 105 cm², flat at z = 0). **No supports**: apart
+from the 0.4 mm bed chamfer, no surface faces down steeper than 45° (checked on the STL: 1.4 mm² of decimation specks in all). PLA or
+PETG, 0.2 mm layers, 3 walls, 10 to 15% gyroid: it is 582 cm³ solid, a bulky part, so sparse infill keeps it
+to roughly 200 to 250 g. A brim is not needed. The STL is about 79k
+triangles (4 MB), from the remesh.
 
 Rebuild from the repo root (Blender 5.1):
 
 ```sh
-blender -b --python hardware/gush-holder/gush_holder_v15_current.py -- hardware/gush-holder/gush_holder_v15_current
+blender -b --python hardware/gush-holder/gush_holder_v16_current.py -- hardware/gush-holder/gush_holder_v16_current
 ```
 
 The script prints `NONMANIFOLD` (should be 0), a `STEP` line per boolean, `CLASH_mm3`, and `THICK`
@@ -71,7 +75,7 @@ stray sheets, count surface crossings on vertical lines through the STL: an odd 
 it is not exported. For shaded renders:
 
 ```sh
-blender -b hardware/gush-holder/gush_holder_v15_current.blend --python hardware/gush-holder/render_shaded.py -- W:/dev/handy/hardware/gush-holder/gush_holder_v15
+blender -b hardware/gush-holder/gush_holder_v16_current.blend --python hardware/gush-holder/render_shaded.py -- W:/dev/handy/hardware/gush-holder/gush_holder_v16
 ```
 
 ## Fresh design: concepts

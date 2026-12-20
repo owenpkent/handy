@@ -1,6 +1,20 @@
 # Gush holder changelog
 
-## v15 (2026-12-20, not printed)
+## v16 (2026-12-20, not printed)
+
+Owen: keep the rock's shape, just rest the toy closer to the edge: moved down the ramp, with a thin
+stopper lip at the edge. v13's rock, unchanged; the toy, channel, stopper and holes move together.
+Down the ramp alone stops at 20 mm (`SLIDE`), where the channel floor is 3.5 mm above the bed, and
+that still left 20 to 28 mm of rock beyond the toy's end. So they also move 15 mm level toward the
+edge (`LEVEL`; 25 left no stopper above 15 mm up). v14's slimming and v15's flat cut are reverted.
+
+Measured: 130.7 x 127.5 x 83.3 mm, 582 cm³, NONMANIFOLD 0, bed face 105 cm², nothing down-facing
+steeper than 45° but 1.4 mm² of decimation specks. Rock beyond the toy's end along its axis, at 5,
+15 and 25 mm up the end face: 16, 11.3, 5.6 mm (v13: 40.7, 47.8, 43.1). The stopper ends about 30 mm
+up in the middle and 15 to 20 mm at the sides (the rock's edge is lower than `STOPPER_H`). Toy centre
+38.5 mm above the bed at the low end (v13: 48). `CLASH_mm3` 12.9 (v13: 3.8), the smoothed rims.
+
+## v15 (2026-12-20, not printed, reverted)
 
 Owen: v14 fixed the wrong end; the problem is the stopper. In v13 the stopper was 5 mm thick only
 on paper: along the toy's axis there were 40 to 48 mm of rock behind it (measured by ray casts), so
@@ -14,7 +28,7 @@ Measured: 130.7 x 109.9 x 83.9 mm (v13: 130.7 x 127.5 x 83.9), 445 cm³ (v13: 58
 `CLASH_mm3` 3.8 (as v13). Bed face 60 cm² (v13: 105). Nothing down-facing steeper than 45° apart from
 the bed chamfer.
 
-## v14 (2026-12-20, not printed, wrong end)
+## v14 (2026-12-20, not printed, reverted)
 
 Owen: the part holding the toy is too thick and keeps it too far away. The rock is slimmed to hug
 the channel: rings 44 to 47 across instead of 64 to 67, leaning further toward the high end
