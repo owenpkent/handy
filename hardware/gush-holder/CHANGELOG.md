@@ -1,5 +1,23 @@
 # Gush holder changelog
 
+## v14 (2026-12-20, not printed)
+
+Owen: the part holding the toy is too thick and keeps it too far away. The rock is slimmed to hug
+the channel: rings 44 to 47 across instead of 64 to 67, leaning further toward the high end
+(`LEAN` 0.30, v13 0.12) so the slim rock still follows the toy up the ramp, and its low side
+pulled in to the stopper (`LOW_FACE_Y` -40, v13 -50). The toy sits 10 mm lower (`UNDER` 6, v13 16).
+Channel, stopper, holes and finish are unchanged.
+
+Measured: 91.7 x 107.5 x 76.1 mm (v13: 130.7 x 127.5 x 83.9), 240 cm³ (v13: 586), NONMANIFOLD 0,
+`CLASH_mm3` 1.7. Walls beside the toy at its axis height 8 to 11 mm at the low end and 6 to 10.5 at
+mid-length (v13: 25 to 36); floor 12.7 mm under the low end. Toy centre 38.5 mm above the bed at the
+low end (v13: 48). Bed face 60 cm² (v13: 105). Down-facing surfaces steeper than 45°: 1.2 mm² of
+decimation specks in all, so still no supports.
+
+Build notes: the script now prints `THICK` lines (ray-cast wall and floor thickness), and
+`DRAFT=1` skips the slow finish for quick shape checks. The first slim try (rings 42 to 45 across)
+left one wall 2.2 mm thick at mid-length, from the rock's jitter.
+
 ## v13 (2026-12-05, not printed)
 
 "Smooth more." v12 plus 300 smoothing passes (factor 0.5) on the 0.3 mm remeshed surface, before

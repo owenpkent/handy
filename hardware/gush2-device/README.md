@@ -44,9 +44,9 @@ tall it is thick).
 
 ## Fit against the holder
 
-gush-holder v13 is built for v6: its channel is the lower half of this section plus clearance, its
+gush-holder v14 is built for v6: its channel is the lower half of this section plus clearance, its
 width following this outline (1 mm per side at the waist, 2 at the ends), and its stopper is 32 mm
-tall. Its build places this STL in the channel and prints the overlap (`CLASH_mm3`, 3.8 mm³: the
+tall. Its build places this STL in the channel and prints the overlap (`CLASH_mm3`, 1.7 mm³: the
 surface smoothing nudges the corner between the channel floor and the stopper in by under a
 millimetre). Earlier holders: v9 had a 45 waist, v8 a straight 45 mm, v7 a round 54 mm tube.
 
