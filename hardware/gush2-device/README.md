@@ -44,11 +44,11 @@ tall it is thick).
 
 ## Fit against the holder
 
-gush-holder v21 is built for v6: its channel is the lower half of this section plus clearance, its
-width following this outline (1 mm per side at the waist, 2 at the ends), and its stopper is a lip
-12 mm thick, 30 mm above the channel floor at the middle. Its build places this STL in the channel and prints the overlap (`CLASH_mm3`, 11.6 mm³: the
-surface smoothing nudges the rims in by under a
-millimetre). Earlier holders: v9 had a 45 waist, v8 a straight 45 mm, v7 a round 54 mm tube.
+[Gush holder v23](../gush-holder/) uses the v6 STL as its fit stand-in. The channel follows
+the lower half of the oval, with 1 mm clearance per side at the waist and 2 mm at full width.
+The stopper wraps around the back and rolls over at 32 mm above the channel floor in the middle.
+The [centre cutaway](../gush-holder/gush_holder_v23_section.png) shows where the two meet.
+The seated meshes have no intersections. A physical fit check is still pending.
 
 ## Files
 

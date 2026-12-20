@@ -1,10 +1,10 @@
-"""Shaded Workbench render of a holder .blend (holder plus its hidden GushStandIn), two views.
+"""Shaded Workbench render of a holder .blend (holder plus its hidden GushStandIn).
 
 Run from the repo root:
   blender -b hardware/gush-holder/gush_holder_vN_current.blend --python hardware/gush-holder/render_shaded.py -- <out_prefix>
-Writes <out_prefix>_iso.png and <out_prefix>_side.png.
+Writes _iso.png, _side.png, _low_end.png, _stopper.png (bare) and _section.png (cutaway).
 """
-import bpy, sys
+import bpy, bmesh, sys
 from math import radians
 from mathutils import Vector
 
@@ -34,12 +34,45 @@ cam_data = bpy.data.cameras.new("cam"); cam_data.lens = 70; cam_data.clip_end = 
 cam = bpy.data.objects.new("cam", cam_data); sc.collection.objects.link(cam); sc.camera = cam
 target = Vector((0, 0, 45))
 
-def shoot(pos, name):
+def shoot(pos, name, aim=target):
     cam.location = pos
-    cam.rotation_euler = (target - cam.location).to_track_quat('-Z', 'Y').to_euler()
+    cam.rotation_euler = (aim - cam.location).to_track_quat('-Z', 'Y').to_euler()
     sc.render.filepath = f"{out}_{name}.png"
     bpy.ops.render.render(write_still=True)
     print("RENDERED", sc.render.filepath)
 
 shoot(Vector((330, -300, 260)), "iso")
 shoot(Vector((520, 0, 60)), "side")
+shoot(Vector((170, -260, 140)), "low_end", Vector((0, -45, 30)))
+if pod:
+    pod.hide_render = True
+shoot(Vector((99, -202, 205)), "stopper", Vector((0, -36, 28)))
+
+# A side view hides the contact under the near wall. Cut both meshes at their shared
+# X = 0 centre plane for this last view only. The source .blend stays intact.
+def section_mesh(ob):
+    bm = bmesh.new()
+    bm.from_mesh(ob.data)
+    bmesh.ops.bisect_plane(bm, geom=[*bm.verts, *bm.edges, *bm.faces], plane_co=(0, 0, 0),
+                           plane_no=(1, 0, 0), clear_outer=True, dist=0.00001)
+    bmesh.ops.holes_fill(bm, edges=[e for e in bm.edges if e.is_boundary])
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    mesh = ob.data.copy()
+    bm.to_mesh(mesh)
+    bm.free()
+    return mesh
+
+originals = {ob: ob.data for ob in (holder, pod) if ob is not None}
+try:
+    for ob in originals:
+        ob.hide_render = False
+        ob.data = section_mesh(ob)
+    cam_data.type = 'ORTHO'
+    cam_data.ortho_scale = 89
+    shoot(Vector((240, -33, 27)), "section", Vector((0, -33, 27)))
+finally:
+    for ob, original in originals.items():
+        if ob.data != original:
+            cut = ob.data
+            ob.data = original
+            bpy.data.meshes.remove(cut)

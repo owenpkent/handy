@@ -20,7 +20,7 @@ This is a project about sex and disability. Be matter-of-fact about both, in iss
 |---|---|---|
 | [`android-v2/`](android-v2/) | The app. Kotlin, Android. | Yes, this is where the work is. |
 | [`docs/`](docs/), [`android-v2/docs/`](android-v2/docs/) | Reference and design notes. | Yes. |
-| [`hardware/`](hardware/) | Early CAD for a DIY wearable. | Ideas and review welcome; open an issue first. |
+| [`hardware/`](hardware/) | [Gush 2 holder](hardware/gush-holder/), reference models and early CAD for a DIY wearable. | Ideas and review welcome. Open an issue first. |
 | [`legacy/`](legacy/) | Older apps, kept for reference. | No. Frozen, fixes are not accepted. |
 
 Start with [`android-v2/README.md`](android-v2/README.md) and [`android-v2/docs/ARCHITECTURE.md`](android-v2/docs/ARCHITECTURE.md). [`CLAUDE.md`](CLAUDE.md) is a long, file-by-file reference written for AI coding assistants; it is also the most complete map of the code for people.

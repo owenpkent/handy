@@ -1,5 +1,63 @@
 # Gush holder changelog
 
+## v23 (2026-12-20, not printed)
+
+Started from `versions/gush_holder_v13.py`. Kept the rock's rings, jitter, seed, 30° slope,
+0.3 mm remesh and 300 smoothing passes. Moved the toy and channel 23 mm horizontally toward
+the low edge and 9 mm down. At 15 mm up the toy's end, the rock beyond it along the axis
+now measures 21.6 mm, down from 47.8 mm in v13.
+
+The stopper is still part of the rock. A single U cut sweeps along the floor, up the toy's
+end and over the crest on a 10 mm radius (`ROLL_R`). The contact face wraps into each wall
+on a 15 mm radius (`WRAP_R`). This keeps the two sides connected to the centre in the side
+view and leaves a rounded contact in the [cutaway](gush_holder_v23_section.png). At the high
+end the U continues out through the rock. The first draft had a tiny fold where the outer
+arc ended. Extending the arc through 150° carries it past the rock, and the build now checks
+for self-intersections before export.
+
+The finished stopper reaches 31.96 mm in the middle. All 45 axial sections at 1 mm intervals
+from x = -22 to +22 mm have a single crest. The STL is one closed shell, 130.71 × 127.48 ×
+83.68 mm, 568.6 cm³, 76,884 triangles, zero non-manifold edges and zero self-intersections.
+The outside vertices beyond 36 mm either side of centre are within 0.06 mm of the v13 surface
+in both directions. The bed face is about 105 cm², with 1.2 mm² of isolated overhangs steeper
+than 45° above the chamfer.
+
+The v6 stand-in overlaps the smoothed floor by 11.6 mm³ at the nominal placement. It clears
+the finished mesh at 0.065 mm up from that floor and 0.001 mm away from the end face.
+`render_shaded.py` now also renders the bare stopper and a cutaway along the centre.
+
+## v22 (2026-12-20, not printed)
+
+Owen: start again from v13, not v21. Keep v13's look and its rock, rest the toy closer to the low
+edge, and keep v13's stopper style (the rock itself beyond the toy's end, no added lip), but rounded
+and smooth, with no sharp or hook-like corner where the toy's end meets the top.
+
+v13's script with v18's placement (`SLIDE` 20 down the ramp, `LEVEL` 10 toward the low edge) and
+v17's channel runout (`CHANNEL_RUNOUT` 80, no hump hole). Built that way, the rock left beyond the
+toy's end makes a crest that is sharp where its face against the toy meets the rock's outer surface:
+the hook from v16 to v19. v22 rounds it with a morphological opening on a signed distance grid
+(Blender's grid nodes: erode `OPEN_R` 6 mm, then dilate 6 mm), so every convex edge there becomes a
+6 mm round and concave ones (the channel floor) are untouched. It is blended in only round the low
+end: full up to the toy's end, fading out by 18 mm along the axis (`OPEN_S0`, `OPEN_S1`) and below
+8 to 16 mm up (`OPEN_Z0`, `OPEN_Z1`), so the bed edge and the rest of the rock stay as v13. That grid
+step replaces v13's voxel remesh; the 300 smoothing passes and the decimate follow as before. v13's
+second, stopper-only 2 mm round is folded into the one 2 mm pass (v19 found the split left creases).
+
+The opening only removes material, so the fit can only loosen. Its cost: the stopper is lower. In
+the middle it now reaches 28.5 mm above the channel floor (built without the opening: 32, with the
+hook); the toy's thick floor under its bore is 28 in the device model. The U notch (lip hole) stays
+as in v13 but no longer cuts anything, since its bottom is 32 up.
+
+Measured: 130.7 x 127.5 x 83.5 mm, 566 cm³, NONMANIFOLD 0, bed 105 cm², 1.5 mm² of down-facing
+specks steeper than 45° (as v13), `CLASH_mm3` 12.9. Stopper along the axis 20.7, 16.8, 14.4, 10.8,
+4.7 mm at 5, 15, 20, 25, 28 mm up. Walls at mid-length 19 and 22 mm.
+
+Build notes: Field to Grid only fills the narrow band's active voxels and reads the rest as outside,
+so the first draft came out as a hollow shell one band deep (350 cm³). The mixed grid is now
+unioned with the body shrunk to just inside the band, which fills the core. In Blender 5.1 a
+positive SDF Grid Offset grows the surface, and the SDF Grid Boolean union takes both grids on one
+multi-input socket. `render_shaded.py` now also writes the low-end close-up (`_low_end.png`).
+
 ## v21 (2026-12-20, not printed)
 
 Owen on v20: blend the bar into the walls, and "should look organic". v20's bar stood on the rock
