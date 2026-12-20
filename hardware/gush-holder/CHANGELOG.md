@@ -1,5 +1,21 @@
 # Gush holder changelog
 
+## v18 (2026-12-20, not printed)
+
+Owen picked the taller stopper: the toy moves 5 mm back from the low edge (`LEVEL` 10, v17 15), and
+the stopper is trimmed 30 mm above the channel floor (`STOPPER_TOP`, v17 24). The rock behind it is
+now 21, 17, 12 and 9.5 mm thick along the axis at 5, 15, 25 and 28 mm up (v17: 16, 11, 5.6, none).
+The stopper's edges are no longer bevelled (`LIP_R` 0, was 2): where the trimmed top met the channel
+walls and the rock's seams, the bevel folded and left a nick at each corner; the smoothing passes
+round those edges on their own.
+
+Measured: 130.7 x 127.7 x 83.5 mm, 569 cm³, NONMANIFOLD 0, bed 105 cm², 1.1 mm² of down-facing specks
+steeper than 45°, `CLASH_mm3` 11.6.
+
+Build notes: a box trim reaching 6 mm past the channel walls, ending flush with the channel's low
+end (s = 0), left a ragged sliver along the stopper's top; a trim whose sides followed the U's
+polygon changed nothing. Neither was the cause; the bevel was.
+
 ## v17 (2026-12-20, not printed)
 
 Owen on v16: "looks sharp, mangled". Two places. The stopper was whatever rock lay beyond the toy's
