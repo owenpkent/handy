@@ -56,3 +56,6 @@ __pycache__/
 /android-v2/app/timeout-*
 /android-v2/app/slow-unit-*
 /android-v2/app/oom-*
+
+# Blender's automatic backups
+*.blend1

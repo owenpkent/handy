@@ -8,7 +8,9 @@ Accessible control apps for The Handy device (and, from v0.23, Lovense Bluetooth
 
 ## Status
 
-**Active Development**: all current work is in [`android-v2/`](android-v2/). Current build is **v0.24**, published 2026-11-23 (Lovense toy support, merged to `main`; v0.24 fixes the first hardware try, where a Gush 2 was found but rejected, and the layout sitting under the system bars on Android 15). Everything else has moved to [`legacy/`](legacy/) and is kept for reference only. A second, early-stage track designs our own low-profile wearable device: see [Wearable device](#wearable-device-early-stage).
+The active app is [android-v2](android-v2/). **v0.24**, published 2026-11-23, addresses the Gush 2 connection failure seen in the first hardware test and fixes the layout under the Android 15 system bars. Older apps are in [legacy](legacy/).
+
+Hardware work includes the [Gush 2 holder](#gush-2-holder) and an early [wearable device](#wearable-device-early-stage).
 
 ## Active app: android-v2
 
@@ -48,6 +50,12 @@ On Windows use `.\gradlew.bat`, and if Gradle cannot find Java set `JAVA_HOME` f
 
 Every debug build drops a version-named APK into [`apks/`](apks/) for sideloading.
 
+## Gush 2 holder
+
+[Holder v23](hardware/gush-holder/) keeps v13's rock shape and moves the toy 23 mm closer to the low edge and 9 mm lower. The [centre cutaway](hardware/gush-holder/gush_holder_v23_section.png) shows how the rounded stopper meets the toy.
+
+The [holder STL](hardware/gush-holder/gush_holder_v23_current.stl) passed mesh checks and fits the [v6 reference model](hardware/gush2-device/). The [first print and physical fit check](hardware/gush-holder/README.md#first-print-and-fit-check) are still pending.
+
 ## Wearable device (early stage)
 
 A DIY wearable meant to be worn under trousers while seated and to work around an external condom catheter, controlled by the same app over BLE (the app's `DeviceTransport` seam and Lovense BLE support from v0.23 are the groundwork). Vibration first (five LRAs in an open C-shaped silicone sleeve, one DRV2605L each), soft pneumatics later. Nothing physical is built yet.
@@ -83,8 +91,11 @@ handy/
 │   ├── HOME_ASSISTANT_GUIDE.md
 │   ├── CONSTELLATION_INTEGRATION_GUIDE.md
 │   └── WEARABLE_DEVICE_RESEARCH.md
-├── hardware/               # Wearable device CAD
+├── hardware/               # Printable holders, reference models and wearable CAD
 │   ├── cad/                # Vendor CAD source list (files gitignored)
+│   ├── gush-holder/        # Gush 2 stand, print files and version history
+│   ├── gush2-device/       # Gush 2 reference model for checking fit
+│   ├── handy-holder/       # Reference stand for The Handy
 │   └── wearable-sleeve/    # nl-cad project: brief, parts, assembly, builds
 ├── legacy/                 # Archived apps (see legacy/README.md)
 ├── .github/                # Issue forms, pull request template, test workflow

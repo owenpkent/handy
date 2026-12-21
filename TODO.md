@@ -54,6 +54,8 @@
 - [x] **Publish v0.24** (`android-v2/publish-release.ps1`) so the phone can update (published 2026-11-23)
 - [x] **Open-source and CI hardening** (2026-11-23, PRs #6 to #9 and #12) - community files and issue forms, a test and build workflow, CodeQL, OSV-Scanner with a pull-request gate, Dependabot (androidx.core 1.19+ and OkHttp 5 held until compileSdk 37), nightly Jazzer fuzzing of five targets, Gradle 9.9.2 / Kotlin 2.4.21 / AGP 9.5.2, OkHttp 4.12.1
 
+- [x] **[Gush 2 holder v23](hardware/gush-holder/)** (2026-12-20) Kept v13's rock, moved the toy toward the low edge and rounded the integral stopper. Verified the STL and the fit against the v6 reference model.
+
 ## Next Up
 
 - [ ] **Lovense: hardware test on the Gush 2** - update the phone to v0.24 first (published 2026-11-23; v0.23 could not connect). Record the service UUID from the connect log in LOVENSE.md, then run the checklist in [android-v2/docs/LOVENSE.md](android-v2/docs/LOVENSE.md): connect and permissions, status line shows name and battery with no link-loss warning, START / intensity / slider / patterns / STOP, ramps at BLE latency
@@ -61,6 +63,8 @@
 - [ ] **Lovense: link-loss test** - turn Bluetooth off mid-run; the toy should stop (AutoSwith), the status line go red, and reconnecting not restart motion until START
 - [ ] **Lovense: screen-off / background test** - screen off and another app in front for a while; still connected, notification shown
 - [ ] **Lovense: idle-off test** - leave the toy connected and idle for 2+ hours (the We-Vibe Bond's timeout), try each keep-alive mode and interval, and read the idle timer and disconnect history with Copy report
+
+- [ ] **[Print and fit-check holder v23](hardware/gush-holder/README.md#first-print-and-fit-check)** with the real Gush 2. Record the print settings, how the toy seats against the stopper and whether it lifts out easily.
 
 - [ ] **Wearable: ask the continence nurse / urologist** about over-the-sheath use versus sheath-off sessions, and pressure limits, before anything is worn
 - [ ] **Wearable: place the motor sample order** (DigiKey + Adafruit carts are filled) and add the v5 box parts: 4 more DRV2605L, TCA9548A, Adafruit 559 STOP button, STEMMA QT cables, 1S LiPo, PG7 gland
